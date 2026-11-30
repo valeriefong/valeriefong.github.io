@@ -15,75 +15,256 @@
 <meta property="og:image:alt" content="Valerie Fong, applied mathematician. An eigenvalue spectrum crossing the stability boundary.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%232a47a0' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b0306a' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=202611220435">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css?v=20261129">
 </head>
 <body>
 
-<nav class="topnav wide" aria-label="Main">
-  <a class="home" href="index.html">Valerie Fong</a>
-  <ul>
-    <li><a href="index.html" aria-current="page">About</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="cv.html">CV</a></li>
-  </ul>
-</nav>
-
-<div class="intro-grid">
-<header class="intro">
-  <h1>Valerie Fong</h1>
-  <p class="lead">I’m an applied mathematician finishing a PhD at UC Davis (expected December 2027). My research involves building and simulating large dynamical models of recurrent neural networks. My goal is to understand how many interacting units jointly give rise to behaviors that may support information processing and computation in the brain.</p>
-  <p>In my PhD research I own a project end to end, from experimental design to analysis. I built a Python/PyTorch simulation pipeline with SLURM job arrays covering 1,060 parameter combinations for three recurrent network models (up to 2,000 units), generating about 22,000 runs over nearly 90,000 CPU core-hours. I adapted and extended a published Lyapunov-spectrum solver (QR/Benettin method, RK4 integration), validated it against a reference implementation, and checked numerical convergence via paired comparisons of step size, reorthonormalization interval, duration, and precision. I’m now analyzing the resulting dataset to compare how two stabilizing mechanisms shape sensitivity to perturbation (full Lyapunov spectra, attractor dimension, entropy) across network size and gain, against a baseline random network. A manuscript is in preparation.</p>
-  <p>Before graduate school I was a data science intern at iRhythm Technologies, where I explored time-series forecasting approaches on multi-year daily product-order data, and an intern at Sandia National Laboratories, where I compiled incident data, maintained a metrics dashboard, and earned a Lean Six Sigma Green Belt.</p>
-  <div class="contact">
-    <a href="files/Valerie_Fong_Resume.pdf">Resume (PDF)</a>
-    <a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a>
-    <a href="https://github.com/valeriefong">GitHub</a>
-    <a href="https://www.linkedin.com/in/valfong/">LinkedIn</a>
-  </div>
-</header>
-<figure class="portrait">
-  <img src="assets/headshot-440.webp" srcset="assets/headshot-440.webp 440w, assets/headshot-800.webp 800w" sizes="(max-width: 760px) 9.5rem, 15rem" width="440" height="550" alt="Portrait of Valerie Fong">
-</figure>
+<div class="site-nav">
+  <nav class="topnav container" aria-label="Main">
+    <a class="home" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="13" cy="14" r="9.5" fill="none" stroke="#0047ab" stroke-width="2.2"/>
+        <line x1="19.5" y1="3" x2="19.5" y2="25" stroke="#b82038" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="21.5" cy="11.5" r="2.1" fill="#b82038"/>
+      </svg>
+      Valerie Fong
+    </a>
+    <div class="topnav-right">
+      <ul>
+        <li><a href="index.html" aria-current="page">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+      <a class="nav-cta" href="files/Valerie_Fong_Resume.pdf">Resume PDF</a>
+    </div>
+  </nav>
 </div>
 
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Applied Mathematics PhD Candidate · UC Davis</span>
+      <h1>Valerie Fong</h1>
+      <p class="hero-lead">I’m an applied mathematics PhD candidate at UC Davis (expected December 2027) with a background in statistics and economics. I build and simulate large dynamical models of recurrent neural networks to understand how interacting units jointly produce chaos, stability, and computation in the brain.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="research.html">Explore Interactive Research →</a>
+        <a class="btn btn-secondary" href="https://github.com/valeriefong/chaotic-recurrent-networks">Project Code</a>
+        <a class="btn btn-secondary" href="files/Valerie_Fong_Resume.pdf">Resume (PDF)</a>
+      </div>
+
+      <div class="hero-identity">
+        <div class="hero-avatar">
+          <img src="assets/headshot-440.webp" srcset="assets/headshot-440.webp 440w, assets/headshot-800.webp 800w" sizes="80px" width="440" height="550" alt="Portrait of Valerie Fong">
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-val">PhD Candidate</span>
+            <span class="stat-lbl">Applied Math, UC Davis (Exp. Dec 2027)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">BS, 2022</span>
+            <span class="stat-lbl">Statistics &amp; Economics, UNM</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">NSF GRFP</span>
+            <span class="stat-lbl">GEM PhD Fellow · Phi Beta Kappa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-links">
+        <a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a>
+        <a href="https://github.com/valeriefong">GitHub</a>
+        <a href="https://www.linkedin.com/in/valfong/">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Immediately visible live interactive animation above the fold -->
+    <figure class="stage-card" id="hero-edge">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <h2 class="stage-title">Live Simulation: Transition to Chaos</h2>
+          <p class="stage-sub"><i class="m">dx/dt</i> = −<i class="m">x</i> + <i class="m">gW</i> tanh(<i class="m">x</i>), <i class="m">N</i> = 160 units · drag gain <i class="m">g</i> past Re = 1</p>
+        </div>
+        <span class="status-pill is-chaotic" id="hero-status">Chaotic</span>
+      </div>
+      <div class="stage-body">
+        <div class="hero-canvas-grid">
+          <div class="panel panel-spec">
+            <canvas id="hero-spec" role="img" aria-label="Complex plane showing 160 eigenvalues of gW expanding past the stability boundary Re = 1 as gain increases."></canvas>
+          </div>
+          <div class="panel panel-trace">
+            <canvas id="hero-trace" role="img" aria-label="Live activity traces of a recurrent network showing a base trajectory and a slightly perturbed twin diverging when chaotic."></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <div class="slider-group">
+          <label for="hero-g">Gain <i class="m">g</i></label>
+          <input id="hero-g" type="range" min="0.50" max="3.00" step="0.05" value="1.80">
+          <output id="hero-gout" for="hero-g">1.80</output>
+        </div>
+        <div class="preset-group">
+          <button type="button" class="pill-tab" data-hero-g="0.75">Stable</button>
+          <button type="button" class="pill-tab" data-hero-g="1.05">Edge</button>
+          <button type="button" class="pill-tab is-active" data-hero-g="1.80">Chaotic</button>
+          <button type="button" class="ctrl-btn" id="hero-perturb">Perturb twin</button>
+        </div>
+      </div>
+      <div class="stage-readout" id="hero-readout" aria-live="polite"></div>
+    </figure>
+  </div>
+</header>
+
 <main>
-<section class="block wide" id="now" aria-labelledby="now-h">
-  <h2 id="now-h">Current project: chaos in recurrent networks</h2>
-  <p class="section-intro">When the coupling between units is weak, activity dies away. When it is strong enough, the network keeps itself active with no input and can become chaotic: two almost identical starting states drift apart exponentially. The Lyapunov spectrum measures that sensitivity, one direction at a time.</p>
-  <figure class="still">
-    <img src="assets/figures/chaos-and-architectures.webp" width="2400" height="1467" alt="Left, panel A: activity of five units of one random network at three gains, labelled Stable, Chaotic and Strongly chaotic; the stable traces decay to zero and the others fluctuate irregularly. Right, panel B: one network each of the Random, Dynamically critical and Barcode models, showing eight connected units, the eigenvalues of the connectivity matrix, and five irregular activity traces.">
-    <figcaption><b>Chaos in recurrent networks and the three architectures.</b> (A) Activity of one Random network (<i class="m">N</i> = 1000) at three coupling gains: <i class="m">g</i> = 0.9 (stable), 2 (chaotic) and 5 (strongly chaotic). Lines are five unit states <i class="m">x<sub>i</sub></i>(<i class="m">t</i>) from the same random initial condition; the stable panel has a shorter time axis and its own y range. (B) One network per architecture in a chaotic regime (<i class="m">N</i> = 1000; <i class="m">g</i> = 2 for Random and Dynamically critical, <i class="m">g</i> = 7 for Barcode). Left: eight units of that network and every connection among them; orange excitatory, grey inhibitory, line width and darkness proportional to |<i class="m">w<sub>ij</sub></i>|; loops are self-connections. Middle: eigenvalues of the connectivity matrix, axes in units of <i class="m">g</i>; grey circle, radius <i class="m">g</i>. Right: five unit states <i class="m">x<sub>i</sub></i>(<i class="m">t</i>). <a href="research.html#lyapunov">More on chaos in recurrent networks, how the spectrum is computed, and early results</a></figcaption>
-  </figure>
+
+<section class="section-band reveal" id="now" aria-labelledby="now-h">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Current PhD Project</span>
+        <h2 id="now-h">Chaos &amp; Lyapunov spectra across three network models</h2>
+      </div>
+      <p>How do stabilizing mechanisms reshape sensitivity to perturbation? Explore the live concepts below or inspect the full manuscript overview figure.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <a class="pillar-card" href="research.html#divergence">
+        <div>
+          <span class="pillar-num c-blue">01 · Sensitivity</span>
+          <h3>Exponential divergence &amp; λ<sub>1</sub></h3>
+          <p>Watch two nearly identical 100-unit trajectories travel together, then tear apart on a log scale when coupling crosses the stability edge.</p>
+        </div>
+        <span class="pillar-cta">Run live simulation →</span>
+      </a>
+      <a class="pillar-card" href="research.html#models">
+        <div>
+          <span class="pillar-num c-red">02 · Architectures</span>
+          <h3>Random, Dynamically critical &amp; Barcode</h3>
+          <p>Morph eigenvalues from a random circular disk onto the critical line Re = 0.99 or add global inhibition with a dynamic divisive leak.</p>
+        </div>
+        <span class="pillar-cta">Compare spectra →</span>
+      </a>
+      <a class="pillar-card" href="research.html#reading">
+        <div>
+          <span class="pillar-num c-purple">03 · Full Spectra</span>
+          <h3>Entropy <i class="m">H</i>, dimension <i class="m">D</i> &amp; QR solver</h3>
+          <p>Scrub through a real 1,000-unit Lyapunov spectrum from my dataset and watch the QR/Benettin tangent-space algorithm run step by step.</p>
+        </div>
+        <span class="pillar-cta">Explore dataset &amp; QR →</span>
+      </a>
+    </div>
+
+    <figure class="figure-card reveal">
+      <div class="figure-head">
+        <span class="figure-head-title">Manuscript Overview · Chaos regimes &amp; the three recurrent architectures</span>
+        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/chaos-and-architectures.webp" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Barcode networks.">Expand figure ⤢</button>
+      </div>
+      <div class="figure-media" data-lightbox-src="assets/figures/chaos-and-architectures.webp" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Barcode networks.">
+        <img src="assets/figures/chaos-and-architectures.webp" width="2400" height="1467" alt="Left, panel A: activity of five units of one random network at three gains, labelled Stable, Chaotic and Strongly chaotic; the stable traces decay to zero and the others fluctuate irregularly. Right, panel B: one network each of the Random, Dynamically critical and Barcode models, showing eight connected units, the eigenvalues of the connectivity matrix, and five irregular activity traces.">
+      </div>
+      <figcaption class="figure-caption">
+        <b>(A) Transition in one Random network</b> (<i class="m">N</i> = 1000) at <i class="m">g</i> = 0.9 (stable), 2 (chaotic), and 5 (strongly chaotic): five unit states <i class="m">x<sub>i</sub></i>(<i class="m">t</i>) from the same initial condition.
+        <b>(B) Three architectures in a chaotic regime</b> (<i class="m">N</i> = 1000; <i class="m">g</i> = 2 for Random &amp; Dynamically critical, <i class="m">g</i> = 7 for Barcode): eight-unit connectivity subgraph, eigenvalue spectrum in units of <i class="m">g</i>, and five firing traces.
+        <a href="research.html#results">See full spectra &amp; preliminary comparison →</a>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="block wrap" aria-labelledby="kit-h">
-  <h2 id="kit-h">Toolkit</h2>
-  <dl class="kit">
-    <dt>Programming and data</dt>
-    <dd>Python (Pandas, NumPy, SciPy, scikit-learn, PyTorch), SQL, R, Git, HPC/SLURM</dd>
-    <dt>Statistics and machine learning</dt>
-    <dd>Regression, time-series forecasting (ARIMA, decomposition methods), unsupervised learning (k-means, PCA), global sensitivity analysis, CNNs</dd>
-  </dl>
+<section class="section-band reveal" aria-labelledby="bg-h">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Experience &amp; Engineering</span>
+        <h2 id="bg-h">Research pipeline, industry work &amp; toolkit</h2>
+      </div>
+      <a class="btn btn-secondary" href="cv.html">Full CV →</a>
+    </div>
+
+    <div class="bento-2">
+      <div class="info-card">
+        <div>
+          <span class="eyebrow">End-to-End PhD Research</span>
+          <h3>Large-scale simulation &amp; numerical validation</h3>
+        </div>
+        <ul class="clean-list">
+          <li>Built a Python/PyTorch simulation pipeline with SLURM job arrays covering <strong>1,060 parameter combinations</strong> across three network models (up to <i class="m">N</i> = 2,000), generating ~22,000 runs over ~90,000 CPU core-hours.</li>
+          <li>Adapted and extended a QR/Benettin Lyapunov-spectrum solver (RK4 integration, analytic Jacobians matching autodiff to 10<sup>−15</sup>) and verified convergence across step size, QR interval, duration, and precision.</li>
+          <li>Analyzing full Lyapunov spectra, attractor dimension, and entropy across size and gain against the random baseline; manuscript in preparation. Public code at <a href="https://github.com/valeriefong/chaotic-recurrent-networks">chaotic-recurrent-networks</a>.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div>
+          <span class="eyebrow">Industry &amp; Technical Stack</span>
+          <h3>Applied data science &amp; toolkit</h3>
+        </div>
+        <div class="exp-mini">
+          <div class="exp-mini-item">
+            <div class="exp-mini-top">
+              <strong>Data Science Intern · iRhythm Technologies</strong>
+              <span>Summer 2022</span>
+            </div>
+            <p>Explored time-series forecasting (ARIMA, CNNs, seasonal-trend &amp; empirical mode decomposition), k-means, and PCA on multi-year daily product-order data.</p>
+          </div>
+          <div class="exp-mini-item">
+            <div class="exp-mini-top">
+              <strong>R&amp;D Intern · Sandia National Laboratories</strong>
+              <span>2019 – 2021</span>
+            </div>
+            <p>Compiled incident records, built and maintained a weekly leadership metrics dashboard, and earned Lean Six Sigma Green Belt certification.</p>
+          </div>
+        </div>
+        <div class="tag-cloud" aria-label="Technical skills">
+          <span class="tag-chip">Python</span>
+          <span class="tag-chip">PyTorch</span>
+          <span class="tag-chip">NumPy / SciPy</span>
+          <span class="tag-chip">Pandas</span>
+          <span class="tag-chip">scikit-learn</span>
+          <span class="tag-chip">HPC / SLURM</span>
+          <span class="tag-chip">SQL &amp; R</span>
+          <span class="tag-chip">Git</span>
+          <span class="tag-chip">Time-Series / ARIMA</span>
+          <span class="tag-chip">Global Sensitivity Analysis</span>
+          <span class="tag-chip">PCA &amp; CNNs</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
 </main>
 
-<footer class="wrap">
-  <p>Valerie Fong, Davis, California</p>
-  <p><a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a></p>
-  <p><a href="https://github.com/valeriefong">github.com/valeriefong</a></p>
-  <p><a href="https://www.linkedin.com/in/valfong/">linkedin.com/in/valfong</a></p>
-  <details class="partner">
-    <summary>Study partner</summary>
-    <div class="partner-grid">
-      <img src="assets/quinn-look.webp" width="600" height="600" loading="lazy" alt="Quinn, a small black dog, standing on a page of linear algebra notes and looking up at the camera.">
-      <img src="assets/quinn-cards.webp" width="756" height="600" loading="lazy" alt="Quinn sniffing flashcards that read Equicontinuity and Arzelà–Ascoli.">
-      <img src="assets/quinn-pawing.webp" width="600" height="600" loading="lazy" alt="Quinn pawing at handwritten notes on compact operators.">
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <div class="footer-meta">
+        <strong>Valerie Fong</strong> · Applied Mathematics PhD Candidate · Davis, California
+      </div>
+      <div class="footer-links">
+        <a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a>
+        <a href="https://github.com/valeriefong">github.com/valeriefong</a>
+        <a href="https://github.com/valeriefong/chaotic-recurrent-networks">chaotic-recurrent-networks</a>
+        <a href="https://www.linkedin.com/in/valfong/">linkedin.com/in/valfong</a>
+      </div>
     </div>
-    <p>Quinn attended every study session of this PhD.</p>
-  </details>
+
+    <details class="partner">
+      <summary>Meet the study partner</summary>
+      <div class="partner-box">
+        <div class="partner-grid">
+          <img src="assets/quinn-look.webp" width="600" height="600" loading="lazy" alt="Quinn, a small black dog, standing on a page of linear algebra notes and looking up at the camera.">
+          <img src="assets/quinn-cards.webp" width="756" height="600" loading="lazy" alt="Quinn sniffing flashcards that read Equicontinuity and Arzelà–Ascoli.">
+          <img src="assets/quinn-pawing.webp" width="600" height="600" loading="lazy" alt="Quinn pawing at handwritten notes on compact operators.">
+        </div>
+        <p>Quinn attended every study session of this PhD.</p>
+      </div>
+    </details>
+  </div>
 </footer>
 
-<script src="assets/js/viz.js?v=202611220435"></script>
+<script src="assets/js/viz.js?v=20261129"></script>
 </body>
 </html>

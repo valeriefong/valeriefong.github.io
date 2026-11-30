@@ -15,143 +15,465 @@
 <meta property="og:image:alt" content="Valerie Fong, applied mathematician. An eigenvalue spectrum crossing the stability boundary.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%232a47a0' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b0306a' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=202611220435">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css?v=20261129">
 </head>
 <body>
 
-<nav class="topnav wide" aria-label="Main">
-  <a class="home" href="index.html">Valerie Fong</a>
-  <ul>
-    <li><a href="index.html">About</a></li>
-    <li><a href="research.html" aria-current="page">Research</a></li>
-    <li><a href="cv.html">CV</a></li>
-  </ul>
-</nav>
+<div class="site-nav">
+  <nav class="topnav container" aria-label="Main">
+    <a class="home" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="13" cy="14" r="9.5" fill="none" stroke="#0047ab" stroke-width="2.2"/>
+        <line x1="19.5" y1="3" x2="19.5" y2="25" stroke="#b82038" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="21.5" cy="11.5" r="2.1" fill="#b82038"/>
+      </svg>
+      Valerie Fong
+    </a>
+    <div class="topnav-right">
+      <ul>
+        <li><a href="index.html">About</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+      <a class="nav-cta" href="files/Valerie_Fong_Resume.pdf">Resume PDF</a>
+    </div>
+  </nav>
+</div>
 
-<header class="intro wrap">
-  <h1>Research</h1>
-  <p class="lead">My PhD research with Rishidev Chaudhuri at UC Davis characterizes chaotic recurrent neural networks, in the computational-neuroscience sense (not deep-learning RNNs). My current project compares how two stabilizing mechanisms shape sensitivity to perturbation (full Lyapunov spectra, attractor dimension, entropy) across network size and gain, against a baseline random network. A manuscript is in preparation.</p>
+<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="eyebrow-dot"></span>Interactive Research Guide · UC Davis</span>
+    <h1>Chaos in Recurrent Neural Networks</h1>
+    <p class="lead">With Rishidev Chaudhuri at UC Davis, I study autonomous firing-rate networks (in the computational-neuroscience sense) to understand how stabilizing mechanisms shape full Lyapunov spectra, attractor dimension, and entropy. Manuscript in preparation · <a href="https://github.com/valeriefong/chaotic-recurrent-networks">View public repository →</a></p>
+  </div>
 </header>
+
+<div class="jump-bar-wrap">
+  <nav class="jump-bar container" aria-label="Research sections">
+    <a href="#divergence">1. Sensitivity &amp; Chaos</a>
+    <a href="#models">2. Three Architectures</a>
+    <a href="#reading">3. Reading a Spectrum</a>
+    <a href="#algorithm">4. QR Algorithm</a>
+    <a href="#live-spectrum">5. Live 80D Spectrum</a>
+    <a href="#results">6. Results &amp; Study Design</a>
+    <a href="#other">Other Work</a>
+  </nav>
+</div>
 
 <main>
 
-<!-- ============ Lyapunov ============ -->
-<section class="project" id="lyapunov" aria-labelledby="ly-h">
-  <div class="wrap">
-    <h2 id="ly-h">Lyapunov spectra of three recurrent network models</h2>
-    <p>Dynamical models of recurrent neural networks are highly useful tools for understanding the relationship between network connectivity and the resulting firing rate dynamics. The simplest version of this is a linear network without feedforward input, which can produce a limited range of dynamical behaviors and has closed-form solutions. Introducing nonlinearity generates more complex dynamics, including chaos, which emerges when sufficiently strong connections between neurons exist.</p>
-    <p>A classical example of this is a firing-rate model with connection weights randomly sampled from a Gaussian distribution and a tanh activation function. Sompolinsky, Crisanti, and Sommers (1988) characterized this model’s transition to chaos by varying a gain parameter <i class="m">g</i> that controls the overall strength of connections. For a network of <i class="m">N</i> neurons, the dynamics are</p>
-    <p class="eq">τ <i class="m">dx<sub>i</sub>/dt</i> = −<i class="m">x<sub>i</sub></i> + <i class="m">g</i> Σ<sub><i class="m">j</i></sub> <i class="m">W<sub>ij</sub></i> tanh(<i class="m">x<sub>j</sub></i>),</p>
-    <p>with weights drawn with mean zero and variance 1/<i class="m">N</i>. Above a critical value of gain, the quiescent state (all activity at zero) loses stability. In the large network limit this happens precisely at the critical gain value <i class="m">g<sub>c</sub></i> = 1, and the dynamics become chaotic immediately beyond it; finite networks may first pass through periodic or quasiperiodic activity. This random network model has served as a key benchmark in many further studies of recurrent network dynamics, because its transition to chaos can be characterized analytically using dynamical mean field theory. Panel A of the figure on the <a href="index.html#now">About page</a> shows one such network at three gains.</p>
-  </div>
-
-  <div class="wrap">
-    <h3 id="reading">Lyapunov spectra</h3>
-    <p>Chaos is defined as sensitive dependence on initial conditions: arbitrarily small perturbations grow exponentially while the activity stays bounded. Lyapunov exponents measure the rate of divergence between one trajectory initialized at <i class="m">x</i><sub>0</sub> and another trajectory at a nearby point <i class="m">x</i><sub>0</sub> + Δ<i class="m">x</i><sub>0</sub>, in the limit of an infinitesimally small separation Δ<i class="m">x</i><sub>0</sub>. When the maximal exponent λ<sub>1</sub> &gt; 0, the trajectories are diverging away from each other exponentially, which in bounded dynamics is chaos. When λ<sub>1</sub> = 0, activity is periodic or quasiperiodic, and when λ<sub>1</sub> &lt; 0, the trajectories converge to a stable fixed point.</p>
-    <p>However, this quantity alone says nothing about the other directions in phase space. In <i class="m">N</i>-dimensional phase space there are <i class="m">N</i> exponents, one for each direction of stretching or contraction, which together form the full Lyapunov spectrum λ<sub>1</sub> ≥ λ<sub>2</sub> ≥ ⋯ ≥ λ<sub><i class="m">N</i></sub>. Characterizing full spectra offers much more information beyond determining whether chaotic dynamics exist. I calculate several derivative quantities from the full spectrum:</p>
-    <ul>
-      <li>The Kolmogorov–Sinai entropy rate <i class="m">H</i>, a rate of information generation observed in chaotic systems, estimated by summing all positive exponents (Pesin’s identity; in general this sum is an upper bound).</li>
-      <li>The Kaplan–Yorke dimension <i class="m">D</i>, which estimates the dimensionality of a chaotic attractor: <i class="m">k</i> + (λ<sub>1</sub> + ⋯ + λ<sub><i class="m">k</i></sub>)/|λ<sub><i class="m">k</i>+1</sub>|, where <i class="m">k</i> is the largest index such that the cumulative sum of exponents is non-negative.</li>
-      <li>The count of positive exponents <i class="m">n</i><sub>+</sub>, a measure of the number of independent directions of expansion.</li>
-    </ul>
-    <p>I focus on population-normalized variants of all quantities (<i class="m">H</i>/<i class="m">N</i>, <i class="m">D</i>/<i class="m">N</i>, <i class="m">n</i><sub>+</sub>/<i class="m">N</i>) to understand per-unit average contributions to the chaotic dynamics.</p>
-  </div>
-  <figure class="still wide">
-    <a href="assets/figures/spectrum-reading.svg"><img src="assets/figures/spectrum-reading.svg" width="1000" height="410" loading="lazy" alt="Left: 1000 Lyapunov exponents sorted from largest to smallest, falling from 0.41 to about −2.4, with the 37 positive ones shaded. Right: the first 120 exponents with their running sum, which rises to about 6.9 and returns to zero at index 79.3."></a>
-    <figcaption><b>Figure 1.</b> The Lyapunov spectrum of one random network, <i class="m">dx/dt</i> = −<i class="m">x</i> + <i class="m">gW</i> tanh(<i class="m">x</i>) with 1000 units at <i class="m">g</i> = 5 (the strongly chaotic network on the <a href="index.html#now">About page</a>, panel A), from one run of my dataset: integrated with fourth-order Runge–Kutta at a step of 0.01 time constants, with exponents averaged over about 1000 time constants after a transient. Left: all 1000 exponents, of which 37 are positive. Right: the first 120 and their running sum (dashed, right axis). The shaded area is <i class="m">H</i> = 6.9 per time constant. The running sum returns to zero at <i class="m">D</i> = 79.3, so by this estimate the activity occupies about 79 of the 1000 available dimensions.</figcaption>
-  </figure>
-  <div class="wrap">
-    <h3 id="algorithm">How the exponents are computed</h3>
-    <p>The full spectrum is numerically estimated following the standard iterative Jacobian-based method developed by Shimada and Nagashima (1979) and Benettin et al. (1980). In the algorithm, an <i class="m">N</i> × <i class="m">N</i> system of orthonormal perturbation vectors is evolved alongside the trajectory using the Jacobian. A QR decomposition is periodically performed to reorthonormalize the perturbations. This procedure prevents collapse onto the dominant direction of exponential divergence, which would lose all information about an additional <i class="m">N</i> − 1 independent directions. The Lyapunov exponents are estimated by accumulating the logarithms of the absolute values of the diagonal entries <i class="m">R<sub>ii</sub></i> of each QR decomposition and averaging over the total accumulation time. Figure 2 shows the procedure for the first two vectors.</p>
-  </div>
-  <figure class="interactive wide" id="qr-demo">
-    <div class="qr-panels">
-      <div class="panel"><canvas id="qr-frame" role="img" aria-label="Two perturbation vectors drawn as arrows. They stretch and tilt as the network evolves, the second is then made perpendicular to the first, their lengths are recorded, and both are rescaled to length one."></canvas></div>
-      <div class="panel"><canvas id="qr-run" role="img" aria-label="Running estimates of the two largest Lyapunov exponents, settling as more intervals are averaged."></canvas></div>
+<!-- ============ 1. Butterfly Effect & Sensitivity ============ -->
+<section class="concept-section" id="divergence" aria-labelledby="div-h">
+  <div class="container">
+    <div class="concept-intro">
+      <div>
+        <span class="eyebrow">01 · Sensitive Dependence on Initial Conditions</span>
+        <h2 id="div-h">When a tiny nudge grows exponentially</h2>
+        <p>In a random firing-rate network, coupling strength is set by a gain parameter <i class="m">g</i>. Below the critical gain (<i class="m">g<sub>c</sub></i> = 1 in the large-<i class="m">N</i> limit), activity decays to rest. Above it, two nearly identical states diverge exponentially—measured by the largest Lyapunov exponent λ<sub>1</sub> &gt; 0.</p>
+      </div>
+      <div class="eq-pill">τ <i class="m">dx<sub>i</sub>/dt</i> = −<i class="m">x<sub>i</sub></i> + <i class="m">g</i> Σ<sub><i class="m">j</i></sub> <i class="m">W<sub>ij</sub></i> tanh(<i class="m">x<sub>j</sub></i>)</div>
     </div>
-    <div class="controls">
-      <label for="qr-g">Gain <i class="m">g</i> = <output id="qr-gout" for="qr-g">4.0</output></label>
-      <input id="qr-g" type="range" min="0.5" max="6" step="0.1" value="4">
-      <button id="qr-play" type="button">Pause</button>
-      <button id="qr-next" type="button">Next step</button>
-      <button id="qr-fast" type="button" aria-pressed="false">Faster</button>
+
+    <figure class="stage-card" id="div-demo">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <h3 class="stage-title">Live Simulation · Twin Trajectories &amp; Log Separation</h3>
+          <p class="stage-sub"><i class="m">N</i> = 100 random network (RK4, Δ<i class="m">t</i> = 0.05) · initial separation ‖Δ<i class="m">x</i><sub>0</sub>‖ = 10<sup>−4</sup></p>
+        </div>
+        <span class="status-pill is-chaotic" id="div-status">Chaotic · exponential divergence</span>
+      </div>
+      <div class="stage-body">
+        <div class="split-panels">
+          <div class="panel"><canvas id="div-phase" role="img" aria-label="2D projection of two 100-dimensional trajectories starting almost identically and diverging in state space."></canvas></div>
+          <div class="panel"><canvas id="div-log" role="img" aria-label="Semilog plot of Euclidean distance between the two trajectories over time."></canvas></div>
+        </div>
+      </div>
+      <div class="metric-strip">
+        <div class="metric-chip"><div class="metric-chip-lbl">Separation ‖Δx(t)‖</div><div class="metric-chip-val" id="div-m-sep">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Growth vs Δx₀</div><div class="metric-chip-val" id="div-m-amp">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Elapsed time</div><div class="metric-chip-val" id="div-m-time">0.0 τ</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Log-slope est.</div><div class="metric-chip-val" id="div-m-rate">—</div></div>
+      </div>
+      <div class="stage-controls">
+        <div class="slider-group">
+          <label for="div-g">Gain <i class="m">g</i></label>
+          <input id="div-g" type="range" min="0.5" max="5.0" step="0.1" value="2.5">
+          <output id="div-gout" for="div-g">2.5</output>
+        </div>
+        <div class="preset-group">
+          <button type="button" class="pill-tab" data-div-g="0.8">Stable (0.8)</button>
+          <button type="button" class="pill-tab is-active" data-div-g="2.5">Chaotic (2.5)</button>
+          <button type="button" class="pill-tab" data-div-g="4.5">Strong (4.5)</button>
+          <button type="button" class="ctrl-btn" id="div-reset">Re-perturb</button>
+          <button type="button" class="ctrl-btn" id="div-play">Pause</button>
+        </div>
+      </div>
+      <div class="stage-readout" id="div-readout" aria-live="polite"></div>
+      <figcaption class="stage-caption"><b>What is computed:</b> Two copies of the same 100-unit network (<i class="m">W<sub>ij</sub></i> ~ 𝒩(0, 1/<i class="m">N</i>)) integrated with RK4 at step 0.05τ from a settled state, differing initially by ‖Δ<i class="m">x</i><sub>0</sub>‖ = 10<sup>−4</sup>. Left: random 2D orthonormal projection. Right: log<sub>10</sub>‖Δ<i class="m">x</i>(<i class="m">t</i>)‖; a straight upward line indicates exponential divergence at rate ≈ λ<sub>1</sub> before saturating at the attractor size.</figcaption>
+    </figure>
+
+    <details class="deep-dive">
+      <summary>Background: Sompolinsky, Crisanti &amp; Sommers (1988) benchmark model</summary>
+      <div class="deep-dive-body">
+        <p>Dynamical models of recurrent neural networks are key tools for connecting network connectivity to firing-rate dynamics. A linear network without input has closed-form solutions and limited dynamical repertoire; adding a tanh nonlinearity and strong recurrent weights gives rise to autonomous chaos.</p>
+        <p>With Gaussian weights of mean zero and variance 1/<i class="m">N</i>, the quiescent fixed point loses stability precisely at <i class="m">g<sub>c</sub></i> = 1 in the large-<i class="m">N</i> limit (finite networks may first pass through periodic or quasiperiodic regimes). Because its transition can be analyzed via dynamical mean field theory, this random model serves as the baseline against which structured architectures are compared.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 2. Three Network Architectures ============ -->
+<section class="concept-section reveal" id="models" aria-labelledby="models-h">
+  <div class="container">
+    <div class="concept-intro">
+      <div>
+        <span class="eyebrow">02 · Connectivity &amp; Stabilization</span>
+        <h2 id="models-h">Comparing three recurrent network models</h2>
+        <p>Click between the three architectures to watch how each reshapes the connectivity eigenvalue spectrum—and how different stabilization mechanisms alter the route into chaos.</p>
+      </div>
     </div>
-    <p class="readout" id="qr-readout"></p>
-    <figcaption><b>Figure 2.</b> The algorithm, shown for the two largest exponents of a random network of 80 units, <i class="m">dx/dt</i> = −<i class="m">x</i> + <i class="m">gW</i> tanh(<i class="m">x</i>), advanced by Euler steps of 0.05 (so the estimates are approximate) after a transient of 40 time constants. Left: two perturbation vectors, carried by the Jacobian for one time constant, then made perpendicular, measured and rescaled. They live in 80 dimensions and are drawn in the plane they span, with the first along the horizontal, so their lengths and the angle between them are exact. Making the second perpendicular to the first leaves the shaded area unchanged. Right: each running total of logarithms, divided by the elapsed time, settles toward a Lyapunov exponent. The full computation does this with as many vectors as the network has units.</figcaption>
-  </figure>
 
-  <div class="wrap">
-    <p>Here is the same procedure with all 80 vectors at once, which gives the whole spectrum.</p>
-  </div>
-  <figure class="interactive wide">
-    <div class="ly-panels">
-      <div class="panel"><canvas id="ly-spec" role="img" aria-label="The Lyapunov spectrum, estimated live, with positive exponents highlighted."></canvas></div>
-      <div class="panel"><canvas id="ly-conv" role="img" aria-label="Running estimate of the largest Lyapunov exponent as averaging time grows."></canvas></div>
+    <figure class="stage-card" id="arch-demo">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <h3 class="stage-title">Interactive Spectrum Morph · Connectivity Eigenvalues (<i class="m">N</i> = 160)</h3>
+          <p class="stage-sub">Click a model to smoothly transform the same underlying random matrix <i class="m">W</i></p>
+        </div>
+        <span class="status-pill is-stable" id="arch-status">Random · Circular law</span>
+      </div>
+      <div class="stage-controls" style="border-top:0;border-bottom:1px solid var(--rule)">
+        <div class="preset-group" role="group" aria-label="Select network architecture">
+          <button type="button" class="pill-tab tab-random is-active" data-arch="random" aria-pressed="true">Random baseline</button>
+          <button type="button" class="pill-tab tab-dc" data-arch="dc" aria-pressed="false">Dynamically critical (DC)</button>
+          <button type="button" class="pill-tab tab-barcode" data-arch="barcode" aria-pressed="false">Barcode (Global inhibition)</button>
+        </div>
+      </div>
+      <div class="stage-body">
+        <div class="split-panels wide-left">
+          <div class="panel"><canvas id="arch-eig" role="img" aria-label="Eigenvalues in the complex plane morphing between Random disk, Dynamically critical vertical line at Re = 0.99, and Barcode with a negative inhibitory outlier."></canvas></div>
+          <div class="panel"><canvas id="arch-hist" role="img" aria-label="Histogram of the real parts of the eigenvalues updating live as the spectrum morphs."></canvas></div>
+        </div>
+      </div>
+      <div class="stage-readout" id="arch-readout" aria-live="polite"></div>
+      <figcaption class="stage-caption"><b>What is shown:</b> Exact eigenvalues of one 160-unit Gaussian matrix <i class="m">W</i> (Random), the same spectrum with the rightmost 30% of eigenvalues shifted to Re = 0.99 while preserving imaginary parts (Dynamically critical; Magnasco et al., 2009), and a bulk disk with a negative rank-1 mean shift illustrating the inhibitory outlier ≈ μ of Barcode connectivity (Fang et al., 2025). Note: Barcode stabilization also relies nonlinearly on ReLU activation and an activity-dependent divisive leak.</figcaption>
+    </figure>
+
+    <div class="arch-grid">
+      <button type="button" class="arch-card arch-random is-selected" data-arch-card="random">
+        <h3>Random (Baseline)</h3>
+        <p>Gaussian weights with tanh activation. Eigenvalues fill a disk of radius <i class="m">g</i>; a small number of modes cross Re = 1 at the onset of chaos.</p>
+      </button>
+      <button type="button" class="arch-card arch-dc" data-arch-card="dc">
+        <h3>Dynamically critical (DC)</h3>
+        <p>~30% of eigenvalues are placed at Re = 0.99 (keeping eigenvectors &amp; imaginary parts), poising an extensive fraction of modes to lose stability at once.</p>
+      </button>
+      <button type="button" class="arch-card arch-barcode" data-arch-card="barcode">
+        <h3>Barcode</h3>
+        <p>Negative-mean random weights μ/<i class="m">N</i>, ReLU activation, global inhibition, and an activity-dependent divisive leak; transition is not an eigenvalue crossing alone.</p>
+      </button>
     </div>
-    <div class="controls">
-      <label for="ly-g">Gain <i class="m">g</i> = <output id="ly-gout" for="ly-g">2.50</output></label>
-      <input id="ly-g" type="range" min="0.5" max="3.5" step="0.05" value="2.50">
-      <button id="ly-restart" type="button">Restart the estimate</button>
+  </div>
+</section>
+
+<!-- ============ 3. Reading a Lyapunov Spectrum (Real Data!) ============ -->
+<section class="concept-section reveal" id="reading" aria-labelledby="read-h">
+  <div class="container">
+    <div class="concept-intro">
+      <div>
+        <span class="eyebrow">03 · Beyond the Largest Exponent</span>
+        <h2 id="read-h">Reading a full Lyapunov spectrum</h2>
+        <p>The largest exponent λ<sub>1</sub> tells you whether a network is chaotic, not how rich or high-dimensional its chaos is. An <i class="m">N</i>-unit network has <i class="m">N</i> exponents λ<sub>1</sub> ≥ λ<sub>2</sub> ≥ ⋯ ≥ λ<sub><i class="m">N</i></sub>—from which I compute three population-normalized summary quantities (<i class="m">n</i><sub>+</sub>/<i class="m">N</i>, <i class="m">H</i>/<i class="m">N</i>, <i class="m">D</i>/<i class="m">N</i>).</p>
+      </div>
     </div>
-    <p class="readout" id="ly-readout" aria-live="polite"></p>
-    <figcaption><b>Figure 3.</b> Computed live in your browser for the random network of Figure 2, with 80 units, <i class="m">dx/dt</i> = −<i class="m">x</i> + <i class="m">gW</i> tanh(<i class="m">x</i>). The state and 80 perturbation vectors advance by Euler steps of 0.05, reorthonormalizing every 0.2 time units after a transient of 40. With this coarse step the exponents are those of the Euler map and only approximate the continuous-time values. Left: all 80 exponents, per time constant. Right: the largest one settling as the average grows. For this network the quiescent state loses stability at <i class="m">g</i> ≈ 1.11, the inverse of the largest real part of the eigenvalues of <i class="m">W</i>; below that every exponent is negative. In a network this small, activity just above the transition often settles onto a cycle, with the largest exponent near zero; clear chaos, with a positive exponent, appears at larger gain.</figcaption>
-  </figure>
 
-  <div class="wrap">
-    <h3 id="random">Chaos in the random network</h3>
-    <p>The full Lyapunov spectrum of the classical random network model was characterized by Engelken et al. (2023). Its chaos is extensive, its spectrum is approximately point-symmetric around −1/τ, and its attractor fills under 10% of the phase-space dimension. Figure 4 shows these properties in my simulations, which serve as the baseline every other model is read against.</p>
-  </div>
-  <figure class="still wide">
-    <a href="assets/figures/random-baseline.webp"><img src="assets/figures/random-baseline.webp" width="2400" height="1100" loading="lazy" alt="Three panels for the random network. A: Lyapunov spectra for gains from 0 to 300, all falling from positive values at the left to about minus 4 at the right. B: entropy rate per unit and dimension per unit against gain, both rising quickly and then leveling off. C: entropy rate and dimension against network size at four gains, each a straight line."></a>
-    <figcaption><b>Figure 4.</b> The Random baseline. (A) Lyapunov spectra λ<sub><i class="m">i</i></sub> against <i class="m">i</i>/<i class="m">N</i> (mean of the sorted spectra over 20 networks) at <i class="m">N</i> = 1000 (lines) for <i class="m">g</i> = 0 to 300, and at <i class="m">N</i> = 200 (dots) for <i class="m">g</i> = 2, 10, 100, 300. The colour bar has one band per plotted gain; it is not a scale in <i class="m">g</i>. Colours in A index gain, not architecture. (B) Entropy rate per unit <i class="m">H</i>/<i class="m">N</i> (solid, left axis) and dimension per unit <i class="m">D</i>/<i class="m">N</i> (dashed, right axis) against <i class="m">g</i> at <i class="m">N</i> = 1000. (C) <i class="m">H</i> and <i class="m">D</i> against <i class="m">N</i> at <i class="m">g</i> = 5, 10, 20, 100, with least-squares lines through the means at <i class="m">N</i> = 200, 500, 1000 (<i class="m">R</i><sup>2</sup> ≥ 0.9997). Mean ± 1 SD across 20 networks. All exponents in units of 1/τ, <i class="m">H</i> in nats/τ. These results agree with Engelken et al. (2023), Fig. 21, within the precision of reading values from their figure.</figcaption>
-  </figure>
+    <div class="qty-grid">
+      <div class="qty-card">
+        <div class="qty-sym"><i class="m">n</i><sub>+</sub> · Expanding modes</div>
+        <p>Count of positive exponents (λ<sub><i class="m">i</i></sub> &gt; 0): independent directions in phase space along which perturbations grow.</p>
+      </div>
+      <div class="qty-card">
+        <div class="qty-sym"><i class="m">H</i> · KS entropy rate</div>
+        <p>Rate of information generation, estimated via Pesin’s identity as the sum (shaded area) of all positive exponents.</p>
+      </div>
+      <div class="qty-card">
+        <div class="qty-sym"><i class="m">D</i> · Kaplan–Yorke dimension</div>
+        <p>Attractor dimension estimate: <i class="m">k</i> + (λ<sub>1</sub> + ⋯ + λ<sub><i class="m">k</i></sub>)/|λ<sub><i class="m">k</i>+1</sub>|, where the running sum returns to zero.</p>
+      </div>
+    </div>
 
-  <div class="wrap">
-    <h3 id="models">Three network models</h3>
-    <p>The three network models considered here share the common goal of modeling firing-rate dynamics, but they differ in their connectivity structure and stabilization mechanisms. The classical random network provides a deeply-studied reference for studying the emergence of chaos by increasing recurrent connection strength. The dynamically critical (DC) network introduces a modification to this connectivity, with an extensive fraction of the eigenvalue spectrum placed on the edge of instability, and the Barcode network stabilizes recurrent activity with global inhibition and an activity-dependent leak. My analysis focuses only on autonomous dynamics in the absence of input. Panel B of the figure on the <a href="index.html#now">About page</a> shows one network of each.</p>
-    <p><b>Dynamically critical networks</b> are defined by their many dynamic modes on the edge of instability (Magnasco et al., 2009). I build one from the random connectivity by shifting approximately 30% of its eigenvalues to a real part of 0.99, keeping the eigenvectors and all imaginary parts. This model class is intentionally posed on the edge of a bifurcation where many dynamic modes will lose stability at once, unlike the randomly connected case, in which few modes lose stability at the initial onset of chaos. It is unknown how these networks behave after undergoing this bifurcation.</p>
-    <p><b>Barcode networks</b> (Fang et al., 2025) have random normal weights with a negative mean μ/<i class="m">N</i>, but use a ReLU activation function, global inhibition, and an activity-dependent leak that tracks overall network activity, a divisive normalization mechanism that stabilizes high activity dynamically. Due to the ReLU activation and dynamic leak, the origin is not an isolated fixed point as it was in the previous models, so the transition to chaos in the Barcode model cannot be described by an eigenvalue crossing alone.</p>
-    <p>I extend the Lyapunov spectrum analysis to these two additional classes of recurrent networks, to determine whether each variant of the architecture produces different signatures of chaos, while exploring the effects of network size and overall connection strength in each setting.</p>
+    <figure class="stage-card" id="spec-explorer">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <h3 class="stage-title">Interactive Dataset Explorer · Figure 1 (Random, <i class="m">N</i> = 1,000, <i class="m">g</i> = 5)</h3>
+          <p class="stage-sub">Real production run from my dataset · click a concept step or hover/scrub any mode <i class="m">i</i></p>
+        </div>
+        <a class="zoom-btn" href="assets/figures/spectrum-reading.svg" target="_blank" rel="noopener">Static SVG ↗</a>
+      </div>
+      <div class="stage-controls" style="border-top:0;border-bottom:1px solid var(--rule)">
+        <div class="preset-group" role="group" aria-label="Guided walkthrough">
+          <button type="button" class="pill-tab is-active" data-exp-mode="all" aria-pressed="true">Full picture</button>
+          <button type="button" class="pill-tab" data-exp-mode="npos" aria-pressed="false">1. Positive modes (<i class="m">n</i><sub>+</sub> = 37)</button>
+          <button type="button" class="pill-tab" data-exp-mode="entropy" aria-pressed="false">2. Entropy (<i class="m">H</i> = 6.88)</button>
+          <button type="button" class="pill-tab" data-exp-mode="dim" aria-pressed="false">3. Dimension (<i class="m">D</i> = 79.3)</button>
+        </div>
+        <div class="slider-group" style="max-width:17rem">
+          <label for="exp-i">Mode <i class="m">i</i></label>
+          <input id="exp-i" type="range" min="1" max="1000" step="1" value="37">
+          <output id="exp-iout" for="exp-i">37</output>
+        </div>
+      </div>
+      <div class="stage-body">
+        <div class="split-panels equal">
+          <div class="panel"><canvas id="exp-full" role="img" aria-label="All 1000 Lyapunov exponents from the production Random N=1000 g=5 run."></canvas></div>
+          <div class="panel"><canvas id="exp-zoom" role="img" aria-label="Zoomed view of the first 120 Lyapunov exponents and their running cumulative sum returning to zero at D = 79.3."></canvas></div>
+        </div>
+      </div>
+      <div class="metric-strip">
+        <div class="metric-chip"><div class="metric-chip-lbl">Exponent λᵢ</div><div class="metric-chip-val" id="exp-m-lam">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Running sum Σλ</div><div class="metric-chip-val" id="exp-m-cum">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Local behavior</div><div class="metric-chip-val" id="exp-m-state">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Run totals</div><div class="metric-chip-val">n₊=37 · H=6.88 · D=79.3</div></div>
+      </div>
+      <div class="stage-readout" id="exp-readout" aria-live="polite"></div>
+      <figcaption class="stage-caption"><b>Figure 1 (interactive data):</b> Production run of one random network (<i class="m">N</i> = 1000, <i class="m">g</i> = 5; the strongly chaotic network on the <a href="index.html#now">About page</a>), integrated with RK4 at Δ<i class="m">t</i> = 0.01τ and averaged over 1000τ after transient. Out of 1,000 available dimensions, 37 are expanding, giving <i class="m">H</i> = 6.88 nats/τ and <i class="m">D</i> = 79.3.</figcaption>
+    </figure>
   </div>
+</section>
 
-  <div class="wrap">
-    <h3 id="design">Study design and validation</h3>
-    <p>I own this project end to end, from experimental design to analysis. I built a Python/PyTorch simulation pipeline with SLURM job arrays covering 1,060 parameter combinations for the three models, generating about 22,000 runs over nearly 90,000 CPU core-hours. For each combination of network size and gain, 20 network realizations are simulated, from <i class="m">N</i> = 20 up to <i class="m">N</i> = 2,000. Gain is varied from <i class="m">g</i> = 0 to 300 for the Random and DC networks and from 0 to 120 for the Barcode network, sampled most densely near the empirically observed onset of chaos and the maxima of entropy and dimension.</p>
-    <p>Simulations are divided into three phases, to separate convergence of the trajectory to an attractor, convergence of the tangent basis, and longer-term accumulation of the stretching rates: a 500τ transient with only the network state evolved, a 100τ warm-up of the tangent basis, and accumulation of the exponents over 1000τ. Network dynamics are integrated by a fixed-step fourth-order Runge–Kutta method, and the tangent basis is advanced with the derivative of the discrete RK4 step, using closed-form analytic Jacobians for each model; these agree with automatic differentiation to within 10<sup>−15</sup>.</p>
-    <p>I adapted and extended a published Lyapunov-spectrum solver (Engelken et al., 2023), validated it against a reference implementation (Figure 4), and checked numerical convergence via paired comparisons of step size, reorthonormalization interval, duration, and precision.</p>
-  </div>
+<!-- ============ 4. QR / Benettin Algorithm ============ -->
+<section class="concept-section reveal" id="algorithm" aria-labelledby="alg-h">
+  <div class="container">
+    <div class="concept-intro">
+      <div>
+        <span class="eyebrow">04 · Numerical Method</span>
+        <h2 id="alg-h">How the full spectrum is computed (QR / Benettin)</h2>
+        <p>Left unchecked, every perturbation vector collapses onto the single fastest-growing direction. Periodically applying QR reorthonormalization keeps <i class="m">N</i> orthogonal directions distinct while recording the log-stretch <i class="m">R<sub>ii</sub></i> of each.</p>
+      </div>
+    </div>
 
-  <div class="wrap">
-    <h3 id="results">Preliminary results</h3>
-    <p>At matched maximum exponent λ<sub>1</sub>, the three networks can have different entropy and attractor dimension, and their spectra have clearly different shapes, so λ<sub>1</sub> alone doesn’t tell the whole story. This is still being analyzed.</p>
+    <figure class="stage-card" id="qr-demo">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <h3 class="stage-title">Figure 2 · Live Step-by-Step QR / Benettin Algorithm (Top 2 Vectors)</h3>
+          <p class="stage-sub"><i class="m">N</i> = 80 random network · exact lengths &amp; angle projected into the plane spanned by <i class="m">v</i><sub>1</sub>, <i class="m">v</i><sub>2</sub></p>
+        </div>
+        <span class="status-pill is-chaotic" id="qr-status">Settling…</span>
+      </div>
+
+      <div class="step-chips" aria-label="Algorithm steps">
+        <div class="step-chip is-active" data-qr-step="0"><strong>Step 1</strong>Evolve via Jacobian</div>
+        <div class="step-chip" data-qr-step="1"><strong>Step 2</strong>Orthogonalize <i class="m">v</i><sub>2</sub> ⊥ <i class="m">v</i><sub>1</sub></div>
+        <div class="step-chip" data-qr-step="2"><strong>Step 3</strong>Record log <i class="m">R<sub>ii</sub></i></div>
+        <div class="step-chip" data-qr-step="3"><strong>Step 4</strong>Rescale to unit length</div>
+      </div>
+
+      <div class="stage-body">
+        <div class="qr-panels">
+          <div class="panel"><canvas id="qr-frame" role="img" aria-label="Two perturbation vectors stretching, orthogonalizing, logging lengths, and rescaling to unit length."></canvas></div>
+          <div class="panel"><canvas id="qr-run" role="img" aria-label="Running estimates of the two largest Lyapunov exponents settling over time."></canvas></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <div class="slider-group">
+          <label for="qr-g">Gain <i class="m">g</i></label>
+          <input id="qr-g" type="range" min="0.5" max="6" step="0.1" value="4.0">
+          <output id="qr-gout" for="qr-g">4.0</output>
+        </div>
+        <div class="preset-group">
+          <button id="qr-play" type="button" class="ctrl-btn">Pause</button>
+          <button id="qr-next" type="button" class="ctrl-btn">Next step</button>
+          <button id="qr-fast" type="button" class="ctrl-btn" aria-pressed="false">14× Faster</button>
+        </div>
+      </div>
+      <div class="stage-readout" id="qr-readout" aria-live="polite"></div>
+      <figcaption class="stage-caption"><b>Figure 2:</b> Standard iterative Jacobian method (Shimada &amp; Nagashima 1979; Benettin et al. 1980) running live on an 80-unit random network (Euler step 0.05τ after a 40τ transient, so estimates are approximate). Making <i class="m">v</i><sub>2</sub> perpendicular to <i class="m">v</i><sub>1</sub> preserves the shaded parallelogram area <i class="m">R</i><sub>11</sub><i class="m">R</i><sub>22</sub>. The full solver runs this procedure with all <i class="m">N</i> vectors simultaneously.</figcaption>
+    </figure>
   </div>
-  <figure class="still wide">
-    <a href="assets/figures/matched-lambda1.webp"><img src="assets/figures/matched-lambda1.webp" width="2400" height="901" loading="lazy" alt="Four panels comparing the three models. A and A-prime: mean spectra at gains where the largest exponent matches; the Barcode spectrum falls much more steeply than the other two. B and C: dimension per unit and entropy rate per unit against the largest exponent, with Random highest, Dynamically critical in the middle and Barcode lowest."></a>
-    <figcaption><b>Figure 5.</b> Same largest exponent, different chaos. (A) Mean Lyapunov spectra of the three architectures at gains where their largest exponent matches (λ<sub>1</sub> ≈ 0.77; Random <i class="m">g</i> = 11, Dynamically critical <i class="m">g</i> = 3, Barcode <i class="m">g</i> = 10; <i class="m">N</i> = 1000). (A′) The top of the same spectra: where each curve crosses zero is <i class="m">n</i><sub>+</sub>/<i class="m">N</i>, the shaded area above zero is <i class="m">H</i>/<i class="m">N</i>. (B) <i class="m">D</i>/<i class="m">N</i> and (C) <i class="m">H</i>/<i class="m">N</i> against λ<sub>1</sub>; each curve is traced out by the gain (one dot per gain on the grid, <i class="m">N</i> = 1000; labelled gains in the model colour). Solid: gains up to the maximum of λ<sub>1</sub>; dotted: larger gains, where λ<sub>1</sub> falls as <i class="m">g</i> rises. Large dots: <i class="m">N</i> = 2000. Barcode averages only where all 20 networks are active.</figcaption>
-  </figure>
+</section>
+
+<!-- ============ 5. Full Live 80D Spectrum ============ -->
+<section class="concept-section reveal" id="live-spectrum" aria-labelledby="live-h">
+  <div class="container">
+    <div class="concept-intro">
+      <div>
+        <span class="eyebrow">05 · Live Browser Solver</span>
+        <h2 id="live-h">All 80 perturbation directions computed live</h2>
+        <p>Running the exact same QR reorthonormalization on all 80 tangent vectors at once computes the complete spectrum right in your browser. Drag <i class="m">g</i> to watch positive modes, entropy <i class="m">H</i>, and Kaplan–Yorke dimension <i class="m">D</i> emerge.</p>
+      </div>
+    </div>
+
+    <figure class="stage-card" id="ly-demo">
+      <div class="stage-head">
+        <div class="stage-head-left">
+          <h3 class="stage-title">Figure 3 · Full 80-Unit Lyapunov Spectrum (Real-Time QR)</h3>
+          <p class="stage-sub"><i class="m">N</i> = 80 random network · Euler Δ<i class="m">t</i> = 0.05τ, QR every 0.2τ</p>
+        </div>
+        <span class="status-pill is-chaotic" id="ly-status">Computing…</span>
+      </div>
+      <div class="stage-body">
+        <div class="ly-panels">
+          <div class="panel"><canvas id="ly-spec" role="img" aria-label="Live Lyapunov spectrum of 80 exponents with positive modes shaded."></canvas></div>
+          <div class="panel"><canvas id="ly-conv" role="img" aria-label="Running convergence of the largest Lyapunov exponent over averaging time."></canvas></div>
+        </div>
+      </div>
+      <div class="metric-strip">
+        <div class="metric-chip"><div class="metric-chip-lbl">Largest λ₁</div><div class="metric-chip-val" id="ly-m-l1">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Positive n₊</div><div class="metric-chip-val" id="ly-m-npos">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Entropy H</div><div class="metric-chip-val" id="ly-m-h">—</div></div>
+        <div class="metric-chip"><div class="metric-chip-lbl">Dimension D</div><div class="metric-chip-val" id="ly-m-d">—</div></div>
+      </div>
+      <div class="stage-controls">
+        <div class="slider-group">
+          <label for="ly-g">Gain <i class="m">g</i></label>
+          <input id="ly-g" type="range" min="0.5" max="3.5" step="0.05" value="2.50">
+          <output id="ly-gout" for="ly-g">2.50</output>
+        </div>
+        <div class="preset-group">
+          <button type="button" class="pill-tab" data-ly-g="0.80">Stable (0.8)</button>
+          <button type="button" class="pill-tab" data-ly-g="1.20">Near onset (1.2)</button>
+          <button type="button" class="pill-tab is-active" data-ly-g="2.50">Chaotic (2.5)</button>
+          <button type="button" class="pill-tab" data-ly-g="3.40">Strong (3.4)</button>
+          <button id="ly-restart" type="button" class="ctrl-btn">Restart</button>
+        </div>
+      </div>
+      <div class="stage-readout" id="ly-readout" aria-live="polite"></div>
+      <figcaption class="stage-caption"><b>Figure 3:</b> Computed live for the 80-unit network of Figure 2. With this coarse Euler step, exponents reflect the discrete Euler map and approximate the continuous-time values. For this realization, rest loses stability at <i class="m">g</i> ≈ 1.11; just above onset, small networks often settle on a cycle (λ<sub>1</sub> ≈ 0) before clear chaos emerges at larger gain.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 6. Results & Study Design ============ -->
+<section class="concept-section reveal" id="results" aria-labelledby="res-h">
+  <div class="container">
+    <div class="concept-intro">
+      <div>
+        <span class="eyebrow">06 · Production Simulations &amp; Early Findings</span>
+        <h2 id="res-h">Baseline validation &amp; preliminary model comparison</h2>
+        <p>Validating the solver on the classical random network first establishes our benchmark; comparing the three architectures then reveals distinct signatures of chaos even at matched λ<sub>1</sub>.</p>
+      </div>
+      <a class="btn btn-secondary" href="https://github.com/valeriefong/chaotic-recurrent-networks">Code on GitHub →</a>
+    </div>
+
+    <div class="finding-callout is-crimson">
+      <div>
+        <strong>Preliminary Takeaway (In Analysis)</strong>
+        <p>At matched largest exponent λ<sub>1</sub>, the three architectures exhibit clearly different spectrum shapes, entropy rates <i class="m">H</i>/<i class="m">N</i>, and attractor dimensions <i class="m">D</i>/<i class="m">N</i>—showing that λ<sub>1</sub> alone does not capture the geometry of network chaos.</p>
+      </div>
+    </div>
+
+    <figure class="figure-card reveal" style="margin-bottom:1.75rem">
+      <div class="figure-head">
+        <span class="figure-head-title">Figure 5 · Same largest exponent λ<sub>1</sub>, different chaos (Preliminary)</span>
+        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/matched-lambda1.webp" data-lightbox-title="Figure 5: Same largest exponent, different chaos" data-lightbox-alt="Comparison of Random, Dynamically critical, and Barcode Lyapunov spectra, dimension per unit, and entropy rate per unit.">Expand figure ⤢</button>
+      </div>
+      <div class="figure-media" data-lightbox-src="assets/figures/matched-lambda1.webp" data-lightbox-title="Figure 5: Same largest exponent, different chaos" data-lightbox-alt="Comparison of Random, Dynamically critical, and Barcode Lyapunov spectra, dimension per unit, and entropy rate per unit.">
+        <img src="assets/figures/matched-lambda1.webp" width="2400" height="901" loading="lazy" alt="Four panels comparing the three models. A and A-prime: mean spectra at gains where the largest exponent matches; the Barcode spectrum falls much more steeply than the other two. B and C: dimension per unit and entropy rate per unit against the largest exponent, with Random highest, Dynamically critical in the middle and Barcode lowest.">
+      </div>
+      <figcaption class="figure-caption"><b>Figure 5.</b> (A) Mean Lyapunov spectra at gains matching λ<sub>1</sub> ≈ 0.77 (Random <i class="m">g</i> = 11, DC <i class="m">g</i> = 3, Barcode <i class="m">g</i> = 10; <i class="m">N</i> = 1000). (A′) Top of the spectra: zero-crossing gives <i class="m">n</i><sub>+</sub>/<i class="m">N</i>, shaded area gives <i class="m">H</i>/<i class="m">N</i>. (B) <i class="m">D</i>/<i class="m">N</i> and (C) <i class="m">H</i>/<i class="m">N</i> against λ<sub>1</sub> traced out by gain (<i class="m">N</i> = 1000; large dots <i class="m">N</i> = 2000). Solid: gains up to max λ<sub>1</sub>; dotted: larger gains where λ<sub>1</sub> falls as <i class="m">g</i> rises. Barcode averages only where all 20 networks remain active.</figcaption>
+    </figure>
+
+    <div class="finding-callout">
+      <div>
+        <strong>Baseline Validation · Random Network</strong>
+        <p>Extensive chaos (<i class="m">H</i> and <i class="m">D</i> scale linearly with <i class="m">N</i>, <i class="m">R</i><sup>2</sup> ≥ 0.9997), approximate point-symmetry around −1/τ, and attractor dimension below 10% of phase space—reproducing Engelken et al. (2023), Fig. 21.</p>
+      </div>
+    </div>
+
+    <figure class="figure-card reveal" style="margin-bottom:2rem">
+      <div class="figure-head">
+        <span class="figure-head-title">Figure 4 · Random network baseline &amp; extensivity</span>
+        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/random-baseline.webp" data-lightbox-title="Figure 4: The Random baseline" data-lightbox-alt="Random network Lyapunov spectra across gain, entropy and dimension per unit, and linear scaling with network size N.">Expand figure ⤢</button>
+      </div>
+      <div class="figure-media" data-lightbox-src="assets/figures/random-baseline.webp" data-lightbox-title="Figure 4: The Random baseline" data-lightbox-alt="Random network Lyapunov spectra across gain, entropy and dimension per unit, and linear scaling with network size N.">
+        <img src="assets/figures/random-baseline.webp" width="2400" height="1100" loading="lazy" alt="Three panels for the random network. A: Lyapunov spectra for gains from 0 to 300, all falling from positive values at the left to about minus 4 at the right. B: entropy rate per unit and dimension per unit against gain, both rising quickly and then leveling off. C: entropy rate and dimension against network size at four gains, each a straight line.">
+      </div>
+      <figcaption class="figure-caption"><b>Figure 4.</b> (A) Mean sorted spectra over 20 Random networks at <i class="m">N</i> = 1000 (lines, <i class="m">g</i> = 0 to 300) and <i class="m">N</i> = 200 (dots). (B) <i class="m">H</i>/<i class="m">N</i> (solid, left) and <i class="m">D</i>/<i class="m">N</i> (dashed, right) vs. <i class="m">g</i> at <i class="m">N</i> = 1000. (C) Linear scaling of <i class="m">H</i> and <i class="m">D</i> with <i class="m">N</i> (<i class="m">R</i><sup>2</sup> ≥ 0.9997; mean ± 1 SD across 20 realizations). Exponents in 1/τ, <i class="m">H</i> in nats/τ.</figcaption>
+    </figure>
+
+    <div id="design">
+      <span class="eyebrow">Study Design &amp; Numerical Validation</span>
+      <h3 style="margin:.3rem 0 1rem;font-size:1.45rem;font-weight:400">Simulation scale &amp; three-phase protocol</h3>
+      <div class="design-stats">
+        <div class="design-stat"><div class="num">1,060</div><div class="lbl">Parameter combos (<i class="m">N</i> = 20 to 2,000; 20 seeds each)</div></div>
+        <div class="design-stat"><div class="num">~22,000</div><div class="lbl">Production runs via PyTorch &amp; SLURM arrays</div></div>
+        <div class="design-stat"><div class="num">~90,000</div><div class="lbl">CPU core-hours across three architectures</div></div>
+        <div class="design-stat"><div class="num">10<sup>−15</sup></div><div class="lbl">Analytic RK4 Jacobian agreement with autodiff</div></div>
+      </div>
+
+      <div class="phase-track" aria-label="Simulation timeline">
+        <div class="phase-block">
+          <strong>Phase 1 · 500τ</strong>
+          <span>State-only transient to settle onto attractor</span>
+        </div>
+        <div class="phase-block p2">
+          <strong>Phase 2 · 100τ</strong>
+          <span>Tangent-basis warm-up</span>
+        </div>
+        <div class="phase-block p3">
+          <strong>Phase 3 · 1000τ</strong>
+          <span>QR accumulation of full Lyapunov spectrum</span>
+        </div>
+      </div>
+
+      <details class="deep-dive">
+        <summary>Full methodological &amp; convergence details</summary>
+        <div class="deep-dive-body">
+          <p>I own this project end to end, from experimental design to analysis. Gain is swept from <i class="m">g</i> = 0 to 300 for the Random and Dynamically critical networks and from 0 to 120 for the Barcode network, sampled most densely near the empirically observed onset of chaos and the maxima of entropy and dimension.</p>
+          <p>Network dynamics are integrated by fixed-step fourth-order Runge–Kutta, and the tangent basis is advanced with the exact derivative of the discrete RK4 step using closed-form analytic Jacobians for each model (verified against automatic differentiation to 10<sup>−15</sup>). I adapted and extended the published solver of Engelken et al. (2023), validated against their reference results (Figure 4), and checked numerical convergence via paired comparisons of step size, reorthonormalization interval, duration, and precision.</p>
+        </div>
+      </details>
+    </div>
+  </div>
 </section>
 
 <!-- ============ Other work ============ -->
-<section class="project" id="other" aria-labelledby="other-h">
-  <div class="wrap">
-    <h2 id="other-h">Other work</h2>
-    <h3>Dynamic mode decomposition (UC Davis)</h3>
-    <p>Explored Dynamic Mode Decomposition on high-dimensional neural recordings, working with the neuroscientists who collected the data to understand its context.</p>
-    <h3>Global sensitivity analysis (University of New Mexico, 2021–2022)</h3>
-    <p>As a Ronald E. McNair Scholar and ASSURE Fellow, I applied variance-based Sobol’ global sensitivity analysis to attribute variability in Hodgkin–Huxley neuron model outputs to eight uncertain parameters and their interactions, across hundreds of thousands of simulations, and presented the findings at three national McNair research conferences.</p>
+<section class="concept-section reveal" id="other" aria-labelledby="other-h">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Prior Research</span>
+        <h2 id="other-h">Other work</h2>
+      </div>
+    </div>
+    <div class="bento-2">
+      <div class="info-card">
+        <div>
+          <span class="eyebrow">UC Davis</span>
+          <h3>Dynamic mode decomposition</h3>
+        </div>
+        <p>Explored Dynamic Mode Decomposition on high-dimensional neural recordings, collaborating closely with the neuroscientists who collected the data to ground dynamical modes in experimental context.</p>
+      </div>
+      <div class="info-card">
+        <div>
+          <span class="eyebrow">University of New Mexico · 2021–2022</span>
+          <h3>Global sensitivity analysis</h3>
+        </div>
+        <p>As a Ronald E. McNair Scholar and ASSURE Fellow, applied variance-based Sobol’ global sensitivity analysis to attribute variability in Hodgkin–Huxley neuron model outputs to eight uncertain parameters and their interactions across hundreds of thousands of simulations; presented at three national McNair conferences.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="wrap">
-  <p>Valerie Fong, Davis, California</p>
-  <p><a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a></p>
-  <p><a href="https://github.com/valeriefong">github.com/valeriefong</a></p>
-  <p><a href="https://www.linkedin.com/in/valfong/">linkedin.com/in/valfong</a></p>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <div class="footer-meta">
+        <strong>Valerie Fong</strong> · Applied Mathematics PhD Candidate · Davis, California
+      </div>
+      <div class="footer-links">
+        <a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a>
+        <a href="https://github.com/valeriefong">github.com/valeriefong</a>
+        <a href="https://github.com/valeriefong/chaotic-recurrent-networks">chaotic-recurrent-networks</a>
+        <a href="https://www.linkedin.com/in/valfong/">linkedin.com/in/valfong</a>
+      </div>
+    </div>
+  </div>
 </footer>
 
-<script src="assets/js/viz.js?v=202611220435"></script>
+<script src="assets/js/spectrum-data.js?v=20261129"></script>
+<script src="assets/js/viz.js?v=20261129"></script>
 </body>
 </html>
