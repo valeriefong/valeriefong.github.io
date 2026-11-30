@@ -148,13 +148,13 @@ function loop(el, frame){
 // ======================================================================
 // A. HERO ANIMATION (index.html): Eigenvalues crossing Re = 1 + Twin Traces
 //    Exact N=160 Gaussian network W (SEED=20271206) with exact eigenvalues EIG_160.
-//    Simulates two twin copies x(t) and x_tilde(t) separated by a tiny perturbation.
+//    Simulates two twin copies x(t) and x_tilde(t) separated by a small perturbation.
 // ======================================================================
 (function heroEdge(){
   const specC = $('hero-spec'), trC = $('hero-trace'); if (!specC || !trC) return;
   const slider = $('hero-g'), gout = $('hero-gout'), readout = $('hero-readout'), statusPill = $('hero-status');
   const presets = Array.from(document.querySelectorAll('[data-hero-g]'));
-  const N = 160, SEED = 20271206, DT = 0.05, SUB = 3, WINDOW = 240, BG_SHOW = 4;
+  const N = 160, SEED = 20271206, DT = 0.05, SUB = 3, WINDOW = 260, BG_SHOW = 3;
   const rng = mulberry32(SEED);
   const W = new Float64Array(N * N);
   const scaleW = 1 / Math.sqrt(N);
@@ -167,23 +167,36 @@ function loop(el, frame){
   const dx = new Float64Array(N), dx2 = new Float64Array(N);
   const histA = new Float32Array(WINDOW), histB = new Float32Array(WINDOW);
   const bgHist = Array.from({ length: BG_SHOW }, () => new Float32Array(WINDOW));
-  let head = 0, g = parseFloat(slider.value), quietFor = 0;
+  let head = 0, g = parseFloat(slider.value), quietFor = 0, scaleY = 2.2;
 
   function perturbOnly(){
     let nrm = 0;
     const d = new Float64Array(N);
     for (let i = 0; i < N; i++){ d[i] = gauss(kickRng); nrm += d[i] * d[i]; }
-    const eps = 0.06 / Math.sqrt(nrm);
+    // ~1.5% relative perturbation in N=160 state space (||x|| ~ 15-30 when chaotic)
+    const eps = 0.28 / Math.sqrt(nrm);
     for (let i = 0; i < N; i++) x2[i] = x[i] + d[i] * eps;
     quietFor = 0;
   }
   function kickAll(){
-    for (let i = 0; i < N; i++) x[i] = 1.15 * gauss(kickRng);
+    for (let i = 0; i < N; i++) x[i] = 1.4 * gauss(kickRng);
+    if (g > gCrit){
+      // Let base trajectory reach the attractor briefly before launching the twin
+      for (let k = 0; k < 60; k++){
+        for (let i = 0; i < N; i++) r[i] = Math.tanh(x[i]);
+        for (let i = 0; i < N; i++){
+          let a1 = 0; const o = i * N;
+          for (let j = 0; j < N; j++) a1 += W[o + j] * r[j];
+          dx[i] = -x[i] + g * a1;
+        }
+        for (let i = 0; i < N; i++) x[i] += DT * dx[i];
+      }
+    }
     perturbOnly();
     for (let k = 0; k < WINDOW; k++){
-      histA[k] = Math.tanh(x[0]);
-      histB[k] = Math.tanh(x2[0]);
-      for (let b = 0; b < BG_SHOW; b++) bgHist[b][k] = Math.tanh(x[(b + 1) * 23]);
+      histA[k] = x[0];
+      histB[k] = x2[0];
+      for (let b = 0; b < BG_SHOW; b++) bgHist[b][k] = x[(b + 1) * 29];
     }
     head = 0;
   }
@@ -199,11 +212,11 @@ function loop(el, frame){
   }
   function advance(){
     for (let k = 0; k < SUB; k++) step();
-    const va = Math.tanh(x[0]), vb = Math.tanh(x2[0]);
+    const va = x[0], vb = x2[0];
     histA[head] = va; histB[head] = vb;
-    let maxA = Math.abs(va);
+    let maxA = Math.max(Math.abs(va), Math.abs(vb));
     for (let b = 0; b < BG_SHOW; b++){
-      const v = Math.tanh(x[(b + 1) * 23]);
+      const v = x[(b + 1) * 29];
       bgHist[b][head] = v;
       maxA = Math.max(maxA, Math.abs(v));
     }
@@ -214,21 +227,23 @@ function loop(el, frame){
     const [ctx, w, h] = fit(specC);
     const muted = css('--muted'), rule = css('--rule'), ord = css('--ordered'), cha = css('--chaotic');
     ctx.clearRect(0, 0, w, h);
-    const R = Math.max(2.15, g * 1.15);
-    const pad = 18, sc = (Math.min(w, h) / 2 - pad) / R, cx = w / 2, cy = h / 2 + 6;
+    const R = Math.max(2.3, g * 1.15);
+    const topPad = 36, pad = 16;
+    const sc = Math.min((w / 2 - pad) / R, ((h - topPad) / 2 - pad) / R);
+    const cx = w / 2, cy = topPad + (h - topPad) / 2;
     const X = v => cx + v * sc, Y = v => cy - v * sc;
 
     // Unstable region tint (Re > 1)
     const x1 = X(1);
     if (x1 < w - 8){
       ctx.fillStyle = withAlpha(cha, 0.055);
-      ctx.fillRect(x1, 24, w - 8 - x1, h - 32);
+      ctx.fillRect(x1, topPad, w - 8 - x1, h - topPad - 8);
     }
     // Axes
     ctx.strokeStyle = rule; ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(10, cy); ctx.lineTo(w - 10, cy);
-    ctx.moveTo(cx, 24); ctx.lineTo(cx, h - 10);
+    ctx.moveTo(cx, topPad); ctx.lineTo(cx, h - 8);
     ctx.stroke();
 
     // Spectral circle of radius g
@@ -238,7 +253,7 @@ function loop(el, frame){
 
     // Stability boundary Re = 1
     ctx.strokeStyle = cha; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(x1, 24); ctx.lineTo(x1, h - 10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, topPad); ctx.lineTo(x1, h - 8); ctx.stroke();
 
     // Eigenvalues
     let unstable = 0;
@@ -249,92 +264,99 @@ function loop(el, frame){
       const px = X(a), py = Y(b);
       if (past){
         ctx.fillStyle = withAlpha(cha, 0.22);
-        ctx.beginPath(); ctx.arc(px, py, 4.6, 0, 2 * Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, 2 * Math.PI); ctx.fill();
         ctx.fillStyle = cha;
-        ctx.beginPath(); ctx.arc(px, py, 2.35, 0, 2 * Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 2.3, 0, 2 * Math.PI); ctx.fill();
       } else {
         ctx.fillStyle = withAlpha(ord, 0.78);
-        ctx.beginPath(); ctx.arc(px, py, 2.15, 0, 2 * Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 2.1, 0, 2 * Math.PI); ctx.fill();
       }
     }
 
-    // Labels
-    ctx.fillStyle = muted; ctx.font = FONT_UI_B;
-    ctx.fillText('Eigenvalues of gW', 8, 15);
-    ctx.fillStyle = cha; ctx.font = FONT_SM;
+    // Two clean non-overlapping header lines
+    ctx.fillStyle = muted; ctx.font = FONT_UI_B; ctx.textAlign = 'left';
+    ctx.fillText('Eigenvalues of gW', 8, 14);
+    ctx.font = FONT_SM;
+    ctx.fillStyle = unstable ? cha : ord;
+    ctx.fillText(unstable ? `${unstable} / 160 past Re = 1` : 'All 160 stable (Re < 1)', 8, 29);
+    ctx.fillStyle = cha;
     ctx.textAlign = x1 > w - 58 ? 'right' : 'left';
-    ctx.fillText('Re = 1', x1 > w - 58 ? x1 - 5 : x1 + 5, 36);
-    ctx.textAlign = 'right'; ctx.fillStyle = unstable ? cha : ord;
-    ctx.fillText(unstable ? `${unstable} unstable` : 'all stable', w - 8, 15);
+    ctx.fillText('Re = 1', x1 > w - 58 ? x1 - 5 : x1 + 5, topPad + 12);
     ctx.textAlign = 'left';
   }
   function drawTrace(){
     const [ctx, w, h] = fit(trC);
     const rule = css('--rule'), ord = css('--ordered'), cha = css('--chaotic'), muted = css('--muted');
     ctx.clearRect(0, 0, w, h);
-    const L = 10, Rr = w - 10, top = 30, bot = h - 16, mid = (top + bot) / 2, amp = (bot - top) / 2;
+    const L = 10, Rr = w - 10, top = 42, bot = h - 14, mid = (top + bot) / 2, amp = (bot - top) / 2;
+
+    // Smooth auto-scale on raw pre-activation x_i(t) so tanh saturation never flattens differences
+    let peak = 1.6;
+    for (let k = 0; k < WINDOW; k++){
+      peak = Math.max(peak, Math.abs(histA[k]), Math.abs(histB[k]));
+    }
+    scaleY += (peak * 1.15 - scaleY) * 0.08;
+    const Y = v => mid - Math.max(-1, Math.min(1, v / scaleY)) * amp;
 
     // Subtle horizontal grid
-    ctx.strokeStyle = withAlpha(rule, 0.7); ctx.lineWidth = 1;
+    ctx.strokeStyle = withAlpha(rule, 0.75); ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(L, mid); ctx.lineTo(Rr, mid);
-    ctx.moveTo(L, top + 6); ctx.lineTo(Rr, top + 6);
-    ctx.moveTo(L, bot - 6); ctx.lineTo(Rr, bot - 6);
+    ctx.moveTo(L, top + 4); ctx.lineTo(Rr, top + 4);
+    ctx.moveTo(L, bot - 4); ctx.lineTo(Rr, bot - 4);
     ctx.stroke();
 
     // Background units
-    ctx.strokeStyle = withAlpha(ord, 0.17); ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    ctx.strokeStyle = withAlpha(ord, 0.14); ctx.lineWidth = 1; ctx.lineJoin = 'round';
     for (let b = 0; b < BG_SHOW; b++){
       ctx.beginPath();
       for (let k = 0; k < WINDOW; k++){
-        const v = bgHist[b][(head + k) % WINDOW];
-        const px = L + (Rr - L) * k / (WINDOW - 1), py = mid - v * amp;
+        const px = L + (Rr - L) * k / (WINDOW - 1), py = Y(bgHist[b][(head + k) % WINDOW]);
         k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
       }
       ctx.stroke();
     }
 
-    // Shaded divergence band between twin trajectories
-    ctx.fillStyle = withAlpha(cha, 0.13);
+    // Shaded divergence band between base & perturbed twin
+    ctx.fillStyle = withAlpha(cha, 0.16);
     ctx.beginPath();
     for (let k = 0; k < WINDOW; k++){
-      const px = L + (Rr - L) * k / (WINDOW - 1), py = mid - histA[(head + k) % WINDOW] * amp;
+      const px = L + (Rr - L) * k / (WINDOW - 1), py = Y(histA[(head + k) % WINDOW]);
       k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     }
     for (let k = WINDOW - 1; k >= 0; k--){
-      const px = L + (Rr - L) * k / (WINDOW - 1), py = mid - histB[(head + k) % WINDOW] * amp;
+      const px = L + (Rr - L) * k / (WINDOW - 1), py = Y(histB[(head + k) % WINDOW]);
       ctx.lineTo(px, py);
     }
     ctx.closePath(); ctx.fill();
 
     // Trajectory A (base)
-    ctx.strokeStyle = ord; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.strokeStyle = ord; ctx.lineWidth = 2.1; ctx.beginPath();
     for (let k = 0; k < WINDOW; k++){
-      const px = L + (Rr - L) * k / (WINDOW - 1), py = mid - histA[(head + k) % WINDOW] * amp;
+      const px = L + (Rr - L) * k / (WINDOW - 1), py = Y(histA[(head + k) % WINDOW]);
       k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     }
     ctx.stroke();
 
     // Trajectory B (perturbed twin)
-    ctx.strokeStyle = cha; ctx.lineWidth = 1.9; ctx.setLineDash([5, 3]); ctx.beginPath();
+    ctx.strokeStyle = cha; ctx.lineWidth = 2.0; ctx.setLineDash([5, 3]); ctx.beginPath();
     for (let k = 0; k < WINDOW; k++){
-      const px = L + (Rr - L) * k / (WINDOW - 1), py = mid - histB[(head + k) % WINDOW] * amp;
+      const px = L + (Rr - L) * k / (WINDOW - 1), py = Y(histB[(head + k) % WINDOW]);
       k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     }
     ctx.stroke(); ctx.setLineDash([]);
 
     // Leading dots
     const lastIdx = (head + WINDOW - 1) % WINDOW;
-    ctx.fillStyle = ord; ctx.beginPath(); ctx.arc(Rr, mid - histA[lastIdx] * amp, 3.5, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = cha; ctx.beginPath(); ctx.arc(Rr, mid - histB[lastIdx] * amp, 3.5, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = ord; ctx.beginPath(); ctx.arc(Rr, Y(histA[lastIdx]), 3.8, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = cha; ctx.beginPath(); ctx.arc(Rr, Y(histB[lastIdx]), 3.8, 0, 2 * Math.PI); ctx.fill();
 
-    // Header & legend
-    ctx.fillStyle = muted; ctx.font = FONT_UI_B;
-    ctx.fillText('Twin trajectories (1 unit shown)', L, 15);
-    ctx.font = FONT_SM; ctx.textAlign = 'right';
-    ctx.fillStyle = cha; ctx.fillText('— — perturbed', Rr, 15);
-    ctx.fillStyle = ord; ctx.fillText('—— base', Rr - 86, 15);
-    ctx.textAlign = 'left';
+    // Clean two-row header: title on row 1, legend neatly on row 2 (zero overlap!)
+    ctx.fillStyle = muted; ctx.font = FONT_UI_B; ctx.textAlign = 'left';
+    ctx.fillText('Unit state x₁(t): base vs. perturbed twin', L, 14);
+    ctx.font = FONT_SM;
+    ctx.fillStyle = ord; ctx.fillText('━━ base x(t)', L, 30);
+    ctx.fillStyle = cha; ctx.fillText('╌╌ perturbed x(t) + Δx(t)', L + 92, 30);
   }
   function updateUI(){
     gout.textContent = g.toFixed(2);
@@ -353,7 +375,7 @@ function loop(el, frame){
       const cnt = EIG_160.filter(e => g * e[0] > 1).length;
       statusPill.className = 'status-pill is-chaotic';
       statusPill.textContent = `Chaotic · ${cnt} modes > 1`;
-      readout.innerHTML = `<span class="state-chaotic">Self-sustaining chaos.</span> ${cnt} eigenvalues exceed Re = 1: tiny perturbations (red dashed twin) peel away from the base trajectory.`;
+      readout.innerHTML = `<span class="state-chaotic">Self-sustaining chaos.</span> ${cnt} eigenvalues exceed Re = 1: the red dashed twin peels away from the blue trajectory. Click <b>Perturb twin</b> to watch them split again.`;
     }
   }
   function settleStatic(){ kickAll(); for (let k = 0; k < WINDOW; k++) advance(); drawTrace(); }
@@ -365,7 +387,12 @@ function loop(el, frame){
   presets.forEach(btn => btn.addEventListener('click', () => {
     g = parseFloat(btn.dataset.heroG); slider.value = g;
     updateUI(); drawSpec();
-    if (reduce) settleStatic(); else kickAll();
+    if (reduce) settleStatic(); else {
+      kickAll();
+      // Pre-roll so the divergence is immediately clear when clicking Chaotic
+      if (g > 1.5) for (let k = 0; k < 140; k++) advance();
+      drawTrace();
+    }
   }));
   const perturbBtn = $('hero-perturb');
   if (perturbBtn) perturbBtn.addEventListener('click', () => {
@@ -376,12 +403,13 @@ function loop(el, frame){
   });
   loop($('hero-edge'), () => {
     const m = advance();
-    if (m < 0.015){ if (++quietFor > 75) kickAll(); } else quietFor = 0;
+    if (m < 0.02){ if (++quietFor > 75) kickAll(); } else quietFor = 0;
     drawTrace();
   });
   kickAll();
   updateUI();
-  if (reduce) settleStatic(); else for (let k = 0; k < 65; k++) advance();
+  if (reduce) settleStatic();
+  else for (let k = 0; k < 165; k++) advance(); // Start right as the twin visibly peels apart!
   drawSpec(); drawTrace();
   onRedraw(() => { drawSpec(); drawTrace(); });
 })();
@@ -389,7 +417,8 @@ function loop(el, frame){
 // ======================================================================
 // B. RESEARCH CONCEPT 1 (#div-demo): Sensitive Dependence & Butterfly Effect
 //    N=100 random RNN, RK4 integration (dt=0.05). Twin trajectories separated
-//    by ||Δx_0|| = 1e-4 on the attractor; plots 2D state projection + log10 ||Δx(t)||.
+//    by ||Δx_0|| = 1e-3 on the attractor; interactive rotatable 3D projection
+//    with long persistent trails + live semilog ||Δx(t)|| separation curve.
 // ======================================================================
 (function divergenceDemo(){
   const phaseC = $('div-phase'), logC = $('div-log'); if (!phaseC || !logC) return;
@@ -398,26 +427,47 @@ function loop(el, frame){
   const playB = $('div-play'), resetB = $('div-reset');
   const presets = Array.from(document.querySelectorAll('[data-div-g]'));
 
-  const N = 100, DT = 0.05, EPS0 = 1e-4, T_MAX = 48, STEPS_PER_FRAME = 2;
+  const N = 100, DT = 0.05, EPS0 = 1e-3, T_MAX = 65, STEPS_PER_FRAME = 3, MAX_TRAIL = 1100;
   const rng = mulberry32(4242);
   const W = new Float64Array(N * N);
   const scW = 1 / Math.sqrt(N);
   for (let i = 0; i < N * N; i++) W[i] = gauss(rng) * scW;
 
-  // Two orthonormal projection vectors for 2D phase portrait
-  const u1 = new Float64Array(N), u2 = new Float64Array(N);
-  let n1 = 0, dot12 = 0, n2 = 0;
-  for (let i = 0; i < N; i++){ u1[i] = gauss(rng); u2[i] = gauss(rng); n1 += u1[i] * u1[i]; }
-  n1 = Math.sqrt(n1);
-  for (let i = 0; i < N; i++){ u1[i] /= n1; dot12 += u1[i] * u2[i]; }
-  for (let i = 0; i < N; i++){ u2[i] -= dot12 * u1[i]; n2 += u2[i] * u2[i]; }
-  n2 = Math.sqrt(n2);
-  for (let i = 0; i < N; i++) u2[i] /= n2;
+  // Three orthonormal projection vectors (u1, u2, u3) for true 3D state-space projection
+  const U = [new Float64Array(N), new Float64Array(N), new Float64Array(N)];
+  for (let m = 0; m < 3; m++){
+    for (let i = 0; i < N; i++) U[m][i] = gauss(rng);
+    for (let p = 0; p < m; p++){
+      let dot = 0; for (let i = 0; i < N; i++) dot += U[m][i] * U[p][i];
+      for (let i = 0; i < N; i++) U[m][i] -= dot * U[p][i];
+    }
+    let nrm = 0; for (let i = 0; i < N; i++) nrm += U[m][i] * U[m][i];
+    nrm = Math.sqrt(nrm);
+    for (let i = 0; i < N; i++) U[m][i] /= nrm;
+  }
 
   const xA = new Float64Array(N), xB = new Float64Array(N);
   const k1 = new Float64Array(N), k2 = new Float64Array(N), k3 = new Float64Array(N), k4 = new Float64Array(N), tmp = new Float64Array(N);
   let g = parseFloat(slider.value), t = 0, paused = false, pertSeed = 7;
   let trailA = [], trailB = [], logHist = [], slopeEst = null;
+  // Interactive 3D camera angles
+  let yaw = 0.65, pitch = 0.38, dragging = false, lastDragX = 0, lastDragY = 0, smoothBound = 3.5;
+
+  phaseC.style.cursor = 'grab';
+  phaseC.addEventListener('pointerdown', e => {
+    dragging = true; lastDragX = e.clientX; lastDragY = e.clientY;
+    phaseC.style.cursor = 'grabbing'; phaseC.setPointerCapture(e.pointerId);
+  });
+  phaseC.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    yaw += (e.clientX - lastDragX) * 0.008;
+    pitch = Math.max(-1.15, Math.min(1.15, pitch + (e.clientY - lastDragY) * 0.008));
+    lastDragX = e.clientX; lastDragY = e.clientY;
+    drawPhase();
+  });
+  const endDrag = () => { dragging = false; phaseC.style.cursor = 'grab'; };
+  phaseC.addEventListener('pointerup', endDrag);
+  phaseC.addEventListener('pointercancel', endDrag);
 
   function rhs(state, out){
     for (let i = 0; i < N; i++) tmp[i] = Math.tanh(state[i]);
@@ -437,10 +487,10 @@ function loop(el, frame){
     rhs(tmp, k4);
     for (let i = 0; i < N; i++) state[i] += (DT / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
   }
-  function proj(state){
-    let px = 0, py = 0;
-    for (let i = 0; i < N; i++){ px += state[i] * u1[i]; py += state[i] * u2[i]; }
-    return [px, py];
+  function proj3(state){
+    let p0 = 0, p1 = 0, p2 = 0;
+    for (let i = 0; i < N; i++){ const v = state[i]; p0 += v * U[0][i]; p1 += v * U[1][i]; p2 += v * U[2][i]; }
+    return [p0, p1, p2];
   }
   function dist(){
     let s = 0; for (let i = 0; i < N; i++){ const d = xA[i] - xB[i]; s += d * d; }
@@ -448,28 +498,26 @@ function loop(el, frame){
   }
   function reset(){
     const pr = mulberry32(101 + pertSeed * 17);
-    for (let i = 0; i < N; i++) xA[i] = 1.2 * gauss(pr);
-    // Warm onto attractor if chaotic, or keep modest amplitude if stable so decay is visible
-    const warm = g > 1.05 ? 180 : 12;
+    for (let i = 0; i < N; i++) xA[i] = 1.3 * gauss(pr);
+    const warm = g > 1.05 ? 200 : 8;
     for (let k = 0; k < warm; k++) rk4(xA);
     let dn = 0;
     for (let i = 0; i < N; i++){ k1[i] = gauss(pr); dn += k1[i] * k1[i]; }
     const f = EPS0 / Math.sqrt(dn);
     for (let i = 0; i < N; i++) xB[i] = xA[i] + k1[i] * f;
-    t = 0; trailA = [proj(xA)]; trailB = [proj(xB)];
+    t = 0; trailA = [proj3(xA)]; trailB = [proj3(xB)];
     logHist = [[0, Math.log10(EPS0)]]; slopeEst = null;
   }
   function advance(){
     if (t >= T_MAX){ pertSeed++; reset(); return; }
     rk4(xA); rk4(xB); t += DT;
-    trailA.push(proj(xA)); trailB.push(proj(xB));
-    if (trailA.length > 260){ trailA.shift(); trailB.shift(); }
+    trailA.push(proj3(xA)); trailB.push(proj3(xB));
+    if (trailA.length > MAX_TRAIL){ trailA.shift(); trailB.shift(); }
     const d = Math.max(1e-12, dist());
     const lg = Math.log10(d);
     logHist.push([t, lg]);
-    // Estimate local exponential growth/decay slope (in natural log per tau) before saturation
     if (t > 4 && logHist.length > 30){
-      const pts = logHist.filter(p => p[0] >= 2.5 && p[1] > -9 && p[1] < -0.5);
+      const pts = logHist.filter(p => p[0] >= 2.0 && p[1] > -8.5 && p[1] < 0.1);
       if (pts.length > 20){
         let mx = 0, my = 0;
         for (const p of pts){ mx += p[0]; my += p[1]; }
@@ -482,97 +530,159 @@ function loop(el, frame){
   }
   function drawPhase(){
     const [ctx, w, h] = fit(phaseC);
-    const muted = css('--muted'), rule = css('--rule'), ord = css('--ordered'), cha = css('--chaotic');
+    const muted = css('--muted'), rule = css('--rule'), ord = css('--ordered'), cha = css('--chaotic'), ink = css('--ink');
     ctx.clearRect(0, 0, w, h);
-    let bound = 0.8;
-    for (const p of trailA) bound = Math.max(bound, Math.abs(p[0]), Math.abs(p[1]));
-    for (const p of trailB) bound = Math.max(bound, Math.abs(p[0]), Math.abs(p[1]));
-    bound *= 1.18;
-    const cx = w / 2, cy = h / 2 + 8, sc = (Math.min(w, h) / 2 - 24) / bound;
-    const X = v => cx + v * sc, Y = v => cy - v * sc;
 
-    // Crosshairs
+    let bound = 1.1;
+    for (const p of trailA) bound = Math.max(bound, Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2]));
+    for (const p of trailB) bound = Math.max(bound, Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2]));
+    smoothBound += (bound * 1.15 - smoothBound) * 0.1;
+    const B = Math.max(1.1, smoothBound);
+
+    const cyA = Math.cos(yaw), syA = Math.sin(yaw);
+    const cpA = Math.cos(pitch), spA = Math.sin(pitch);
+    const topPad = 42, botPad = 14;
+    const cx = w / 2, cy = topPad + (h - topPad - botPad) / 2;
+    const sc = Math.min(w * 0.44, (h - topPad - botPad) * 0.48);
+
+    const to2D = (x, y, z) => {
+      const nx = x / B, ny = y / B, nz = z / B;
+      const rx = nx * cyA - nz * syA;
+      const rz1 = nx * syA + nz * cyA;
+      const ry = ny * cpA - rz1 * spA;
+      const rz = ny * spA + rz1 * cpA;
+      const persp = 3.4 / (3.4 - rz * 0.65);
+      return [cx + rx * sc * persp, cy - ry * sc * persp, rz];
+    };
+
+    // Subtle 3D bounding cube wireframe + floor grid
+    const corners = [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(c => to2D(c[0]*B, c[1]*B, c[2]*B));
+    const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
     ctx.strokeStyle = withAlpha(rule, 0.85); ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(14, cy); ctx.lineTo(w - 14, cy); ctx.moveTo(cx, 28); ctx.lineTo(cx, h - 12); ctx.stroke();
+    for (const [i, j] of edges){
+      ctx.beginPath(); ctx.moveTo(corners[i][0], corners[i][1]); ctx.lineTo(corners[j][0], corners[j][1]); ctx.stroke();
+    }
+    // 3D origin axes
+    const orig = to2D(0, 0, 0);
+    for (const [ax, ay, az, lbl] of [[B,0,0,'u₁'], [0,B,0,'u₂'], [0,0,B,'u₃']]){
+      const tip = to2D(ax, ay, az);
+      ctx.strokeStyle = withAlpha(muted, 0.35); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(orig[0], orig[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+      ctx.fillStyle = withAlpha(muted, 0.75); ctx.font = FONT_SM;
+      ctx.fillText(lbl, tip[0] + 3, tip[1] + 3);
+    }
 
-    // Draw trails with fade
+    // Subtle floor shadow projections (y = -B) to anchor 3D depth
     const n = trailA.length;
+    if (n > 1){
+      ctx.lineWidth = 1; ctx.strokeStyle = withAlpha(ord, 0.1); ctx.beginPath();
+      for (let i = 0; i < n; i += 2){
+        const p = to2D(trailA[i][0], -B, trailA[i][2]);
+        i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = withAlpha(cha, 0.1); ctx.beginPath();
+      for (let i = 0; i < n; i += 2){
+        const p = to2D(trailB[i][0], -B, trailB[i][2]);
+        i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+      }
+      ctx.stroke();
+    }
+
+    // Persistent 3D ribbons (long tail: high minimum opacity 0.40 -> 1.0, modulated by depth)
+    const pA = trailA.map(p => to2D(p[0], p[1], p[2]));
+    const pB = trailB.map(p => to2D(p[0], p[1], p[2]));
     ctx.lineCap = 'round';
-    for (let i = 1; i < n; i++){
-      const al = 0.12 + 0.85 * (i / n);
-      ctx.strokeStyle = withAlpha(ord, al); ctx.lineWidth = 1.9;
-      ctx.beginPath(); ctx.moveTo(X(trailA[i - 1][0]), Y(trailA[i - 1][1])); ctx.lineTo(X(trailA[i][0]), Y(trailA[i][1])); ctx.stroke();
-      ctx.strokeStyle = withAlpha(cha, al); ctx.lineWidth = 1.9;
-      ctx.beginPath(); ctx.moveTo(X(trailB[i - 1][0]), Y(trailB[i - 1][1])); ctx.lineTo(X(trailB[i][0]), Y(trailB[i][1])); ctx.stroke();
+    const CHUNK = 14;
+    for (let i = 1; i < n; i += CHUNK){
+      const end = Math.min(n - 1, i + CHUNK);
+      const age = end / n; // 0..1
+      const zA = pA[end][2], zB = pB[end][2];
+      const depthA = 0.72 + 0.28 * Math.max(-1, Math.min(1, zA));
+      const depthB = 0.72 + 0.28 * Math.max(-1, Math.min(1, zB));
+
+      ctx.strokeStyle = withAlpha(ord, Math.min(1, (0.40 + 0.60 * age) * depthA));
+      ctx.lineWidth = 1.45 + 0.9 * age;
+      ctx.beginPath();
+      ctx.moveTo(pA[i - 1][0], pA[i - 1][1]);
+      for (let k = i; k <= end; k++) ctx.lineTo(pA[k][0], pA[k][1]);
+      ctx.stroke();
+
+      ctx.strokeStyle = withAlpha(cha, Math.min(1, (0.40 + 0.60 * age) * depthB));
+      ctx.lineWidth = 1.45 + 0.9 * age;
+      ctx.beginPath();
+      ctx.moveTo(pB[i - 1][0], pB[i - 1][1]);
+      for (let k = i; k <= end; k++) ctx.lineTo(pB[k][0], pB[k][1]);
+      ctx.stroke();
     }
 
     // Chord connecting current A and B
-    const a = trailA[n - 1], b = trailB[n - 1];
-    ctx.setLineDash([3, 3]); ctx.strokeStyle = withAlpha(css('--ink'), 0.45); ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke();
+    const a = pA[n - 1], b = pB[n - 1];
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = withAlpha(ink, 0.55); ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Current dots
-    ctx.fillStyle = withAlpha(ord, 0.22); ctx.beginPath(); ctx.arc(X(a[0]), Y(a[1]), 8, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = ord; ctx.beginPath(); ctx.arc(X(a[0]), Y(a[1]), 4.2, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = withAlpha(cha, 0.22); ctx.beginPath(); ctx.arc(X(b[0]), Y(b[1]), 8, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = cha; ctx.beginPath(); ctx.arc(X(b[0]), Y(b[1]), 4.2, 0, 2 * Math.PI); ctx.fill();
+    // Current leading beads
+    ctx.fillStyle = withAlpha(ord, 0.24); ctx.beginPath(); ctx.arc(a[0], a[1], 8.5, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = ord; ctx.beginPath(); ctx.arc(a[0], a[1], 4.5, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = withAlpha(cha, 0.24); ctx.beginPath(); ctx.arc(b[0], b[1], 8.5, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = cha; ctx.beginPath(); ctx.arc(b[0], b[1], 4.5, 0, 2 * Math.PI); ctx.fill();
 
-    // Header
-    ctx.fillStyle = muted; ctx.font = FONT_UI_B;
-    ctx.fillText('State-space trajectories (2D projection)', 8, 16);
-    ctx.font = FONT_SM; ctx.textAlign = 'right';
-    ctx.fillStyle = cha; ctx.fillText('● x(t) + Δx(t)', w - 8, 16);
-    ctx.fillStyle = ord; ctx.fillText('● x(t)', w - 92, 16);
+    // Two-row non-overlapping header + drag hint
+    ctx.fillStyle = muted; ctx.font = FONT_UI_B; ctx.textAlign = 'left';
+    ctx.fillText('State-space trajectories (3D projection)', 8, 14);
+    ctx.font = FONT_SM;
+    ctx.fillStyle = ord; ctx.fillText('● base x(t)', 8, 30);
+    ctx.fillStyle = cha; ctx.fillText('● perturbed x(t) + Δx(t)', 88, 30);
+    ctx.fillStyle = withAlpha(muted, 0.75); ctx.textAlign = 'right';
+    ctx.fillText('Drag to rotate', w - 8, h - 6);
     ctx.textAlign = 'left';
   }
   function drawLog(){
     const [ctx, w, h] = fit(logC);
     const muted = css('--muted'), rule = css('--rule'), ord = css('--ordered'), cha = css('--chaotic');
     ctx.clearRect(0, 0, w, h);
-    const L = 44, Rr = w - 14, top = 30, bot = h - 28;
-    const YMIN = -8, YMAX = 2;
+    const L = 44, Rr = w - 14, top = 36, bot = h - 28;
+    const YMIN = -7, YMAX = 2;
     const X = tv => L + (Rr - L) * (tv / T_MAX);
     const Y = lv => top + (YMAX - Math.max(YMIN, Math.min(YMAX, lv))) / (YMAX - YMIN) * (bot - top);
 
-    // Gridlines
     ctx.strokeStyle = withAlpha(rule, 0.8); ctx.lineWidth = 1;
     ctx.fillStyle = muted; ctx.font = FONT_SM; ctx.textAlign = 'right';
-    for (const v of [2, 0, -2, -4, -6, -8]){
+    for (const v of [2, 0, -2, -3, -5, -7]){
       ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(Rr, Y(v)); ctx.stroke();
-      ctx.fillText(`10^${v}`.replace('^0', '⁰').replace('^2', '²').replace('^-2', '⁻²').replace('^-4', '⁻⁴').replace('^-6', '⁻⁶').replace('^-8', '⁻⁸'), L - 6, Y(v) + 4);
+      const sup = { '2': '²', '0': '⁰', '-2': '⁻²', '-3': '⁻³', '-5': '⁻⁵', '-7': '⁻⁷' }[String(v)];
+      ctx.fillText(`10${sup}`, L - 6, Y(v) + 4);
     }
     ctx.textAlign = 'left';
 
     // Initial separation reference line
     ctx.setLineDash([4, 4]); ctx.strokeStyle = withAlpha(muted, 0.6);
-    ctx.beginPath(); ctx.moveTo(L, Y(-4)); ctx.lineTo(Rr, Y(-4)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(L, Y(-3)); ctx.lineTo(Rr, Y(-3)); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = muted; ctx.fillText('initial Δx₀ = 10⁻⁴', L + 6, Y(-4) - 5);
+    ctx.fillStyle = muted; ctx.fillText('initial Δx₀ = 10⁻³', L + 6, Y(-3) - 5);
 
-    // Curve
     if (logHist.length > 1){
       const cur = logHist[logHist.length - 1][1];
-      const col = cur > -3.8 ? cha : ord;
-      ctx.fillStyle = withAlpha(col, 0.12);
+      const col = cur > -2.85 ? cha : ord;
+      ctx.fillStyle = withAlpha(col, 0.13);
       ctx.beginPath();
-      ctx.moveTo(X(logHist[0][0]), Y(-4));
+      ctx.moveTo(X(logHist[0][0]), Y(-3));
       for (const p of logHist) ctx.lineTo(X(p[0]), Y(p[1]));
-      ctx.lineTo(X(logHist[logHist.length - 1][0]), Y(-4));
+      ctx.lineTo(X(logHist[logHist.length - 1][0]), Y(-3));
       ctx.closePath(); ctx.fill();
 
-      ctx.strokeStyle = col; ctx.lineWidth = 2.1; ctx.lineJoin = 'round';
+      ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.lineJoin = 'round';
       ctx.beginPath();
       logHist.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])));
       ctx.stroke();
 
       const last = logHist[logHist.length - 1];
-      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(last[0]), Y(last[1]), 4, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(last[0]), Y(last[1]), 4.2, 0, 2 * Math.PI); ctx.fill();
     }
 
-    // Labels
     ctx.fillStyle = muted; ctx.font = FONT_UI_B;
-    ctx.fillText('Separation ‖Δx(t)‖ (log scale)', L, 16);
+    ctx.fillText('Euclidean separation ‖Δx(t)‖ (log scale)', L, 14);
     ctx.font = FONT_SM; ctx.fillText('0', L, h - 8);
     ctx.textAlign = 'right'; ctx.fillText(`time (${T_MAX}τ)`, Rr, h - 8);
     ctx.textAlign = 'left';
@@ -597,19 +707,21 @@ function loop(el, frame){
     } else {
       statusPill.className = 'status-pill is-chaotic';
       statusPill.textContent = 'Chaotic · exponential divergence';
-      readout.innerHTML = `<span class="state-chaotic">Diverging.</span> The straight upward slope on the log plot is the largest Lyapunov exponent λ<sub>1</sub> &gt; 0, until separation saturates at the size of the attractor.`;
+      readout.innerHTML = `<span class="state-chaotic">Diverging.</span> The straight upward slope on the log plot is the largest Lyapunov exponent λ<sub>1</sub> &gt; 0, until separation saturates at the attractor diameter.`;
     }
   }
   slider.addEventListener('input', () => { g = parseFloat(slider.value); gout.textContent = g.toFixed(1); });
-  slider.addEventListener('change', () => { reset(); if (reduce){ for (let k = 0; k < 480; k++) advance(); } updateTelemetry(); drawPhase(); drawLog(); });
+  slider.addEventListener('change', () => { reset(); if (reduce){ for (let k = 0; k < 600; k++) advance(); } updateTelemetry(); drawPhase(); drawLog(); });
   presets.forEach(b => b.addEventListener('click', () => {
     g = parseFloat(b.dataset.divG); slider.value = g;
-    reset(); if (reduce){ for (let k = 0; k < 480; k++) advance(); }
+    reset();
+    if (reduce){ for (let k = 0; k < 600; k++) advance(); }
+    else if (g > 1.5){ for (let k = 0; k < 220; k++) advance(); }
     updateTelemetry(); drawPhase(); drawLog();
   }));
   resetB.addEventListener('click', () => {
     pertSeed++; reset();
-    if (reduce){ for (let k = 0; k < 480; k++) advance(); }
+    if (reduce){ for (let k = 0; k < 600; k++) advance(); }
     updateTelemetry(); drawPhase(); drawLog();
   });
   playB.addEventListener('click', () => {
@@ -618,14 +730,16 @@ function loop(el, frame){
   });
   let fCount = 0;
   loop($('div-demo'), () => {
-    if (paused) return;
-    for (let k = 0; k < STEPS_PER_FRAME; k++) advance();
-    if (++fCount % 2 === 0) updateTelemetry();
-    drawPhase(); drawLog();
+    if (!paused){
+      for (let k = 0; k < STEPS_PER_FRAME; k++) advance();
+      if (!dragging) yaw += 0.0035;
+      if (++fCount % 2 === 0) updateTelemetry();
+      drawPhase(); drawLog();
+    }
   });
   reset();
-  if (reduce){ for (let k = 0; k < 480; k++) advance(); }
-  else { for (let k = 0; k < 90; k++) advance(); }
+  if (reduce){ for (let k = 0; k < 600; k++) advance(); }
+  else { for (let k = 0; k < 320; k++) advance(); } // Pre-roll so the 3D ribbons are visibly splitting on load!
   updateTelemetry(); drawPhase(); drawLog();
   onRedraw(() => { drawPhase(); drawLog(); });
 })();

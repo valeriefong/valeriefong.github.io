@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=20261129">
+<link rel="stylesheet" href="assets/site.css?v=20261129b">
 </head>
 <body>
 
@@ -78,14 +78,14 @@
     <figure class="stage-card" id="div-demo">
       <div class="stage-head">
         <div class="stage-head-left">
-          <h3 class="stage-title">Live Simulation · Twin Trajectories &amp; Log Separation</h3>
-          <p class="stage-sub"><i class="m">N</i> = 100 random network (RK4, Δ<i class="m">t</i> = 0.05) · initial separation ‖Δ<i class="m">x</i><sub>0</sub>‖ = 10<sup>−4</sup></p>
+          <h3 class="stage-title">Live Simulation · 3D Twin Trajectories &amp; Log Separation</h3>
+          <p class="stage-sub"><i class="m">N</i> = 100 random network (RK4, Δ<i class="m">t</i> = 0.05) · initial separation ‖Δ<i class="m">x</i><sub>0</sub>‖ = 10<sup>−3</sup> · drag left plot to rotate</p>
         </div>
         <span class="status-pill is-chaotic" id="div-status">Chaotic · exponential divergence</span>
       </div>
       <div class="stage-body">
         <div class="split-panels">
-          <div class="panel"><canvas id="div-phase" role="img" aria-label="2D projection of two 100-dimensional trajectories starting almost identically and diverging in state space."></canvas></div>
+          <div class="panel"><canvas id="div-phase" role="img" aria-label="Interactive 3D projection of two 100-dimensional trajectories starting almost identically and diverging in state space."></canvas></div>
           <div class="panel"><canvas id="div-log" role="img" aria-label="Semilog plot of Euclidean distance between the two trajectories over time."></canvas></div>
         </div>
       </div>
@@ -98,19 +98,19 @@
       <div class="stage-controls">
         <div class="slider-group">
           <label for="div-g">Gain <i class="m">g</i></label>
-          <input id="div-g" type="range" min="0.5" max="5.0" step="0.1" value="2.5">
-          <output id="div-gout" for="div-g">2.5</output>
+          <input id="div-g" type="range" min="0.5" max="5.0" step="0.1" value="3.2">
+          <output id="div-gout" for="div-g">3.2</output>
         </div>
         <div class="preset-group">
           <button type="button" class="pill-tab" data-div-g="0.8">Stable (0.8)</button>
-          <button type="button" class="pill-tab is-active" data-div-g="2.5">Chaotic (2.5)</button>
-          <button type="button" class="pill-tab" data-div-g="4.5">Strong (4.5)</button>
+          <button type="button" class="pill-tab is-active" data-div-g="3.2">Chaotic (3.2)</button>
+          <button type="button" class="pill-tab" data-div-g="4.8">Strong (4.8)</button>
           <button type="button" class="ctrl-btn" id="div-reset">Re-perturb</button>
           <button type="button" class="ctrl-btn" id="div-play">Pause</button>
         </div>
       </div>
       <div class="stage-readout" id="div-readout" aria-live="polite"></div>
-      <figcaption class="stage-caption"><b>What is computed:</b> Two copies of the same 100-unit network (<i class="m">W<sub>ij</sub></i> ~ 𝒩(0, 1/<i class="m">N</i>)) integrated with RK4 at step 0.05τ from a settled state, differing initially by ‖Δ<i class="m">x</i><sub>0</sub>‖ = 10<sup>−4</sup>. Left: random 2D orthonormal projection. Right: log<sub>10</sub>‖Δ<i class="m">x</i>(<i class="m">t</i>)‖; a straight upward line indicates exponential divergence at rate ≈ λ<sub>1</sub> before saturating at the attractor size.</figcaption>
+      <figcaption class="stage-caption"><b>What is computed:</b> Two copies of the same 100-unit network (<i class="m">W<sub>ij</sub></i> ~ 𝒩(0, 1/<i class="m">N</i>)) integrated with RK4 at step 0.05τ from a settled state, differing initially by ‖Δ<i class="m">x</i><sub>0</sub>‖ = 10<sup>−3</sup>. Left: rotatable 3D orthonormal projection onto three basis directions (<i class="m">u</i><sub>1</sub>, <i class="m">u</i><sub>2</sub>, <i class="m">u</i><sub>3</sub>). Right: log<sub>10</sub>‖Δ<i class="m">x</i>(<i class="m">t</i>)‖; a straight upward line indicates exponential divergence at rate ≈ λ<sub>1</sub> before saturating at the attractor diameter.</figcaption>
     </figure>
 
     <details class="deep-dive">
@@ -473,7 +473,7 @@
   </div>
 </footer>
 
-<script src="assets/js/spectrum-data.js?v=20261129"></script>
-<script src="assets/js/viz.js?v=20261129"></script>
+<script src="assets/js/spectrum-data.js?v=20261129b"></script>
+<script src="assets/js/viz.js?v=20261129b"></script>
 </body>
 </html>

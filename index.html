@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=20261129">
+<link rel="stylesheet" href="assets/site.css?v=20261129b">
 </head>
 <body>
 
@@ -57,19 +57,10 @@
         <div class="hero-avatar">
           <img src="assets/headshot-440.webp" srcset="assets/headshot-440.webp 440w, assets/headshot-800.webp 800w" sizes="80px" width="440" height="550" alt="Portrait of Valerie Fong">
         </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-val">PhD Candidate</span>
-            <span class="stat-lbl">Applied Math, UC Davis (Exp. Dec 2027)</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-val">BS, 2022</span>
-            <span class="stat-lbl">Statistics &amp; Economics, UNM</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-val">NSF GRFP</span>
-            <span class="stat-lbl">GEM PhD Fellow · Phi Beta Kappa</span>
-          </div>
+        <div class="hero-creds">
+          <div class="hero-deg"><strong>PhD Candidate in Applied Math</strong> <span>· UC Davis (Expected Dec 2027)</span></div>
+          <div class="hero-deg"><strong>B.S. in Statistics and Economics</strong> <span>· University of New Mexico</span></div>
+          <div class="hero-extra">NSF Graduate Research Fellow · GEM PhD Fellow · Phi Beta Kappa</div>
         </div>
       </div>
 
@@ -102,13 +93,13 @@
       <div class="stage-controls">
         <div class="slider-group">
           <label for="hero-g">Gain <i class="m">g</i></label>
-          <input id="hero-g" type="range" min="0.50" max="3.00" step="0.05" value="1.80">
-          <output id="hero-gout" for="hero-g">1.80</output>
+          <input id="hero-g" type="range" min="0.50" max="3.50" step="0.05" value="2.40">
+          <output id="hero-gout" for="hero-g">2.40</output>
         </div>
         <div class="preset-group">
           <button type="button" class="pill-tab" data-hero-g="0.75">Stable</button>
-          <button type="button" class="pill-tab" data-hero-g="1.05">Edge</button>
-          <button type="button" class="pill-tab is-active" data-hero-g="1.80">Chaotic</button>
+          <button type="button" class="pill-tab" data-hero-g="1.08">Edge</button>
+          <button type="button" class="pill-tab is-active" data-hero-g="2.40">Chaotic</button>
           <button type="button" class="ctrl-btn" id="hero-perturb">Perturb twin</button>
         </div>
       </div>
@@ -265,6 +256,6 @@
   </div>
 </footer>
 
-<script src="assets/js/viz.js?v=20261129"></script>
+<script src="assets/js/viz.js?v=20261129b"></script>
 </body>
 </html>
