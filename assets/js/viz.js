@@ -22,8 +22,8 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const FONT_UI = '12.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif';
 const FONT_UI_B = '600 12.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif';
 const FONT_SM = '11.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif';
-const FONT = '14.5px "Spectral", "Greek Math", Georgia, serif';
-const FONT_I = 'italic 14.5px "Spectral", "Greek Math", Georgia, serif';
+const FONT = '13px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Greek Math", sans-serif';
+const FONT_I = 'italic 13px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Greek Math", sans-serif';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 
