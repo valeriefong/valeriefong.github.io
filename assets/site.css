@@ -76,17 +76,17 @@ body::before{
   content:"";
   position:absolute;
   top:-14px;left:-14px;right:-14px;
-  height:760px;
+  height:820px;
   z-index:-2;
   pointer-events:none;
-  background:linear-gradient(180deg, #274A78 25.0%, #EBF6F7 84.0%);
-  background:linear-gradient(180deg in oklab, #274A78 25.0%, #EBF6F7 84.0%);
+  background:linear-gradient(180deg, #274A78 44.0%, #EBF6F7 88.0%);
+  background:linear-gradient(180deg in oklab, #274A78 44.0%, #EBF6F7 88.0%);
   filter:blur(7px);
 }
 body.subpage::before{
-  height:410px;
-  background:linear-gradient(180deg, #274A78 22.0%, #EBF6F7 88.0%);
-  background:linear-gradient(180deg in oklab, #274A78 22.0%, #EBF6F7 88.0%);
+  height:460px;
+  background:linear-gradient(180deg, #274A78 48.0%, #EBF6F7 92.0%);
+  background:linear-gradient(180deg in oklab, #274A78 48.0%, #EBF6F7 92.0%);
 }
 
 /* Fine film/paper grain overlay (Indigo dawn finish: 14% studio noise -> 0.070 overlay) */
