@@ -48,15 +48,17 @@ const fmtMinus = s => String(s).replace(/-/g, '−');
 // Precomputed exact eigenvalues of the N=160 Gaussian matrix W (SEED = 20271206, g = 1)
 const EIG_160 = [[0.2244,0.9649],[0.2244,-0.9649],[-0.3744,0.9055],[-0.3744,-0.9055],[-0.9591,0.1762],[-0.9591,-0.1762],[-0.8178,0.4939],[-0.8178,-0.4939],[-0.15,0.9548],[-0.15,-0.9548],[-0.7264,0.5877],[-0.7264,-0.5877],[0.6711,0.7148],[0.6711,-0.7148],[0.9487,0.0],[0.7542,0.6191],[0.7542,-0.6191],[0.7342,0.6143],[0.7342,-0.6143],[-0.4868,0.7883],[-0.4868,-0.7883],[0.8161,0.4078],[0.8161,-0.4078],[0.9018,0.0583],[0.9018,-0.0583],[-0.9189,0.1436],[-0.9189,-0.1436],[0.8734,0.1975],[0.8734,-0.1975],[0.2924,0.8443],[0.2924,-0.8443],[0.0806,0.888],[0.0806,-0.888],[0.7305,0.472],[0.7305,-0.472],[0.6901,0.5391],[0.6901,-0.5391],[0.3882,0.7711],[0.3882,-0.7711],[0.06,0.8613],[0.06,-0.8613],[-0.7185,0.4818],[-0.7185,-0.4818],[-0.2923,0.7706],[-0.2923,-0.7706],[0.3099,0.7531],[0.3099,-0.7531],[0.8144,0.0],[0.4856,0.6578],[0.4856,-0.6578],[-0.6111,0.5423],[-0.6111,-0.5423],[-0.8182,0.0825],[-0.8182,-0.0825],[-0.3876,0.7097],[-0.3876,-0.7097],[-0.7744,0.1829],[-0.7744,-0.1829],[0.7202,0.3193],[0.7202,-0.3193],[0.1939,0.7623],[0.1939,-0.7623],[-0.494,0.6332],[-0.494,-0.6332],[0.0064,0.7716],[0.0064,-0.7716],[0.498,0.5736],[0.498,-0.5736],[-0.0773,0.7279],[-0.0773,-0.7279],[-0.6468,0.372],[-0.6468,-0.372],[-0.6347,0.3274],[-0.6347,-0.3274],[0.6952,0.0247],[0.6952,-0.0247],[-0.7106,0.0295],[-0.7106,-0.0295],[0.412,0.5341],[0.412,-0.5341],[-0.4085,0.5477],[-0.4085,-0.5477],[-0.6651,0.0914],[-0.6651,-0.0914],[0.1796,0.6449],[0.1796,-0.6449],[-0.3532,0.5553],[-0.3532,-0.5553],[-0.4495,0.4818],[-0.4495,-0.4818],[0.6367,0.1334],[0.6367,-0.1334],[0.5562,0.2859],[0.5562,-0.2859],[0.1887,0.5913],[0.1887,-0.5913],[-0.6276,0.0],[-0.4817,0.3866],[-0.4817,-0.3866],[0.453,0.3673],[0.453,-0.3673],[-0.0326,0.5786],[-0.0326,-0.5786],[-0.582,0.0],[0.5905,0.0],[-0.1402,0.5401],[-0.1402,-0.5401],[0.5724,0.0],[0.2794,0.4656],[0.2794,-0.4656],[0.1968,0.5008],[0.1968,-0.5008],[-0.2775,0.4802],[-0.2775,-0.4802],[-0.5176,0.2025],[-0.5176,-0.2025],[0.5153,0.153],[0.5153,-0.153],[0.3211,0.4026],[0.3211,-0.4026],[0.4278,0.2692],[0.4278,-0.2692],[-0.0116,0.4929],[-0.0116,-0.4929],[-0.4604,0.2322],[-0.4604,-0.2322],[-0.2067,0.4558],[-0.2067,-0.4558],[-0.4551,0.0],[0.4269,0.0762],[0.4269,-0.0762],[0.4016,0.0177],[0.4016,-0.0177],[0.1885,0.3002],[0.1885,-0.3002],[0.0162,0.3639],[0.0162,-0.3639],[-0.2336,0.3035],[-0.2336,-0.3035],[0.2661,0.1941],[0.2661,-0.1941],[-0.3179,0.0715],[-0.3179,-0.0715],[-0.1243,0.3176],[-0.1243,-0.3176],[0.1109,0.2614],[0.1109,-0.2614],[-0.2486,0.2184],[-0.2486,-0.2184],[0.2383,0.0],[-0.203,0.2062],[-0.203,-0.2062],[0.0232,0.2195],[0.0232,-0.2195],[-0.0642,0.0831],[-0.0642,-0.0831],[-0.0753,0.0],[-0.0229,0.0],[0.1169,0.0],[0.057,0.0]];
 
-// Redraw hooks for resizes and font loading
+// Redraw hooks for resizes, font loading, and opening <details> drawers
 const redraws = [];
 function onRedraw(fn){ redraws.push(fn); }
 let rz = 0;
-addEventListener('resize', () => {
+const fireRedraws = () => {
   cancelAnimationFrame(rz);
   rz = requestAnimationFrame(() => redraws.forEach(f => f()));
-});
-if (document.fonts) document.fonts.ready.then(() => redraws.forEach(f => f()));
+};
+addEventListener('resize', fireRedraws);
+if (document.fonts) document.fonts.ready.then(fireRedraws);
+document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) fireRedraws(); }));
 
 // Visibility-aware animation loop
 function loop(el, frame){
@@ -364,18 +366,15 @@ function loop(el, frame){
     presets.forEach(b => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.heroG) - g) < 0.04));
     if (lead < 0.995){
       const tau = 1 / (1 - lead);
-      statusPill.className = 'status-pill is-stable';
-      statusPill.textContent = `Stable · max Re = ${lead.toFixed(2)}`;
-      readout.innerHTML = `<span class="state-ordered">Stable.</span> All eigenvalues lie left of Re = 1; both twin trajectories decay back to rest (timescale ≈ ${tau < 90 ? tau.toFixed(1) : Math.round(tau)}τ).`;
+      if (statusPill){ statusPill.className = 'status-pill is-stable'; statusPill.textContent = `Stable · max Re = ${lead.toFixed(2)}`; }
+      readout.innerHTML = `<span class="state-ordered">Stable.</span> Connections are weak enough that activity fades back to rest (decay timescale ≈ ${tau < 90 ? tau.toFixed(1) : Math.round(tau)}τ).`;
     } else if (lead < 1.12){
-      statusPill.className = 'status-pill is-marginal';
-      statusPill.textContent = `Near edge · max Re = ${lead.toFixed(2)}`;
-      readout.innerHTML = `<span class="state-marginal">At the critical boundary.</span> The leading eigenvalue just crossed Re = 1 (<i class="m">g<sub>c</sub></i> ≈ ${gCrit.toFixed(2)} for this network); fluctuations persist slowly.`;
+      if (statusPill){ statusPill.className = 'status-pill is-marginal'; statusPill.textContent = `Near edge · max Re = ${lead.toFixed(2)}`; }
+      readout.innerHTML = `<span class="state-marginal">At the threshold.</span> The leading eigenvalue just crossed the boundary (<i class="m">g<sub>c</sub></i> ≈ ${gCrit.toFixed(2)}), so fluctuations linger slowly.`;
     } else {
       const cnt = EIG_160.filter(e => g * e[0] > 1).length;
-      statusPill.className = 'status-pill is-chaotic';
-      statusPill.textContent = `Chaotic · ${cnt} modes > 1`;
-      readout.innerHTML = `<span class="state-chaotic">Self-sustaining chaos.</span> ${cnt} eigenvalues exceed Re = 1: the red dashed twin peels away from the blue trajectory. Click <b>Perturb twin</b> to watch them split again.`;
+      if (statusPill){ statusPill.className = 'status-pill is-chaotic'; statusPill.textContent = `Chaotic · ${cnt} modes > 1`; }
+      readout.innerHTML = `<span class="state-chaotic">Chaotic.</span> ${cnt} modes have crossed the stability line: a tiny nudge (red dashed line) peels away from the blue trajectory. Click <b>Perturb again</b> to watch them split.`;
     }
   }
   function settleStatic(){ kickAll(); for (let k = 0; k < WINDOW; k++) advance(); drawTrace(); }
@@ -691,23 +690,19 @@ function loop(el, frame){
     gout.textContent = g.toFixed(1);
     presets.forEach(b => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.divG) - g) < 0.05));
     const d = dist();
-    mSep.textContent = d < 0.001 ? d.toExponential(1) : d.toFixed(3);
+    const sepStr = d < 0.001 ? d.toExponential(1) : d.toFixed(3);
     const factor = d / EPS0;
-    mAmp.textContent = factor >= 100 ? `${Math.round(factor).toLocaleString()}×` : (factor >= 1 ? `${factor.toFixed(1)}×` : `${factor.toFixed(3)}×`);
-    mTime.textContent = `${t.toFixed(1)} τ`;
-    if (slopeEst !== null){
-      mRate.textContent = fmtMinus(`${slopeEst >= 0 ? '+' : ''}${slopeEst.toFixed(2)} / τ`);
-    } else {
-      mRate.textContent = 'measuring…';
-    }
+    const ampStr = factor >= 100 ? `${Math.round(factor).toLocaleString()}×` : (factor >= 1 ? `${factor.toFixed(1)}×` : `${factor.toFixed(3)}×`);
+    if (mSep) mSep.textContent = sepStr;
+    if (mAmp) mAmp.textContent = ampStr;
+    if (mTime) mTime.textContent = `${t.toFixed(1)} τ`;
+    if (mRate) mRate.textContent = slopeEst !== null ? fmtMinus(`${slopeEst >= 0 ? '+' : ''}${slopeEst.toFixed(2)} / τ`) : 'measuring…';
     if (g < 1.0){
-      statusPill.className = 'status-pill is-stable';
-      statusPill.textContent = 'Stable · perturbations vanish';
-      readout.innerHTML = `<span class="state-ordered">Converging.</span> Below critical gain, both copies collapse together; ‖Δ<i class="m">x</i>(<i class="m">t</i>)‖ drops exponentially downward.`;
+      if (statusPill){ statusPill.className = 'status-pill is-stable'; statusPill.textContent = 'Stable · perturbations vanish'; }
+      readout.innerHTML = `<span class="state-ordered">Stable:</span> both trajectories collapse together (current distance ${sepStr}).`;
     } else {
-      statusPill.className = 'status-pill is-chaotic';
-      statusPill.textContent = 'Chaotic · exponential divergence';
-      readout.innerHTML = `<span class="state-chaotic">Diverging.</span> The straight upward slope on the log plot is the largest Lyapunov exponent λ<sub>1</sub> &gt; 0, until separation saturates at the attractor diameter.`;
+      if (statusPill){ statusPill.className = 'status-pill is-chaotic'; statusPill.textContent = 'Chaotic · exponential divergence'; }
+      readout.innerHTML = `<span class="state-chaotic">Chaotic:</span> distance has grown to ${sepStr} (${ampStr} the initial nudge). The straight climb on the log plot is the largest Lyapunov exponent λ<sub>1</sub>.`;
     }
   }
   slider.addEventListener('input', () => { g = parseFloat(slider.value); gout.textContent = g.toFixed(1); });
@@ -757,7 +752,7 @@ function loop(el, frame){
 (function archDemo(){
   const eigC = $('arch-eig'), histC = $('arch-hist'); if (!eigC || !histC) return;
   const tabs = Array.from(document.querySelectorAll('[data-arch]'));
-  const cards = Array.from(document.querySelectorAll('.arch-card[data-arch-card]'));
+  const cards = Array.from(document.querySelectorAll('[data-arch-card]'));
   const statusPill = $('arch-status'), readout = $('arch-readout');
 
   // 1. Random = EIG_160
@@ -814,8 +809,7 @@ function loop(el, frame){
       t.setAttribute('aria-pressed', String(on));
     });
     cards.forEach(c => c.classList.toggle('is-selected', c.dataset.archCard === key));
-    statusPill.className = `status-pill ${MODELS[key].pill}`;
-    statusPill.textContent = MODELS[key].pillText;
+    if (statusPill){ statusPill.className = `status-pill ${MODELS[key].pill}`; statusPill.textContent = MODELS[key].pillText; }
     readout.innerHTML = MODELS[key].desc;
     draw();
   }
@@ -1010,23 +1004,19 @@ function loop(el, frame){
 
   function updateReadout(){
     const idx = Math.max(1, Math.min(N, focusIdx));
-    scrubOut.textContent = idx;
+    if (scrubOut) scrubOut.textContent = idx;
     const lv = lam[idx - 1], cv = cum[idx - 1];
-    mLam.textContent = fmtMinus(lv.toFixed(3)) + ' / τ';
-    mCum.textContent = fmtMinus(cv.toFixed(2));
-    if (lv > 0){
-      mState.innerHTML = '<span class="state-chaotic">Expanding</span>';
-    } else {
-      mState.innerHTML = '<span class="state-ordered">Contracting</span>';
-    }
+    if (mLam) mLam.textContent = fmtMinus(lv.toFixed(3)) + ' / τ';
+    if (mCum) mCum.textContent = fmtMinus(cv.toFixed(2));
+    if (mState) mState.innerHTML = lv > 0 ? '<span class="state-chaotic">Expanding</span>' : '<span class="state-ordered">Contracting</span>';
     if (mode === 'npos'){
-      readout.innerHTML = `<b>Positive modes (<i class="m">n</i><sub>+</sub> = ${nPos}):</b> The first ${nPos} of 1,000 directions have λ<sub><i class="m">i</i></sub> &gt; 0 and stretch infinitesimal perturbations exponentially.`;
+      readout.innerHTML = `<b>37 expanding directions:</b> Only the first 37 of 1,000 directions have λ<sub><i class="m">i</i></sub> &gt; 0 and stretch small nudges; the other 963 shrink them.`;
     } else if (mode === 'entropy'){
-      readout.innerHTML = `<b>Kolmogorov–Sinai entropy (<i class="m">H</i> = ${H_TRUE.toFixed(2)} nats/τ):</b> Estimated by Pesin’s identity as the shaded area above zero—the sum of all ${nPos} positive exponents.`;
+      readout.innerHTML = `<b>Entropy rate <i class="m">H</i> = ${H_TRUE.toFixed(2)} nats/τ:</b> The shaded red area above zero—adding up every expanding direction measures how fast the network generates uncertainty.`;
     } else if (mode === 'dim'){
-      readout.innerHTML = `<b>Kaplan–Yorke dimension (<i class="m">D</i> = ${D_TRUE.toFixed(1)}):</b> The running sum peaks at <i class="m">i</i> = ${nPos} (${H_TRUE.toFixed(2)}) and returns to zero at <i class="m">D</i> = ${D_TRUE.toFixed(1)}, estimating the active attractor dimension.`;
+      readout.innerHTML = `<b>Attractor dimension <i class="m">D</i> = ${D_TRUE.toFixed(1)}:</b> The dashed running sum rises over positive modes and returns to zero at ${D_TRUE.toFixed(1)}—meaning the activity lives in ~79 of 1,000 available dimensions.`;
     } else {
-      readout.innerHTML = `<b>Direction <i class="m">i</i> = ${idx} / 1,000:</b> λ<sub>${idx}</sub> = ${fmtMinus(lv.toFixed(3))} τ<sup>−1</sup>, running sum = ${fmtMinus(cv.toFixed(2))}. Hover or drag across either plot to inspect any mode.`;
+      readout.innerHTML = `<b>Direction ${idx} of 1,000:</b> rate λ<sub>${idx}</sub> = ${fmtMinus(lv.toFixed(3))} (${lv > 0 ? 'expanding' : 'contracting'}), running sum = ${fmtMinus(cv.toFixed(2))}. Hover or scrub either plot to inspect any mode.`;
     }
   }
 

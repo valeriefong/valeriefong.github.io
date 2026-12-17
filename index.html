@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valerie Fong</title>
-<meta name="description" content="Valerie Fong, applied mathematician and PhD candidate at UC Davis: large-scale simulation, statistical analysis and model validation, applied to chaos in recurrent neural network models.">
+<meta name="description" content="Valerie Fong, applied mathematics PhD candidate at UC Davis studying high-dimensional chaos in recurrent neural networks.">
 <meta property="og:title" content="Valerie Fong">
-<meta property="og:description" content="Applied mathematician: large-scale simulation, statistical analysis and model validation.">
+<meta property="og:description" content="Applied mathematics PhD candidate at UC Davis studying chaos in recurrent neural networks.">
 <meta property="og:url" content="https://valeriefong.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://valeriefong.github.io/assets/og-card.png">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=20261216b">
+<link rel="stylesheet" href="assets/site.css?v=20261216c">
 </head>
 <body>
 
@@ -24,9 +24,9 @@
   <nav class="topnav container" aria-label="Main">
     <a class="home" href="index.html">
       <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-        <circle cx="13" cy="14" r="9.5" fill="none" stroke="#0047ab" stroke-width="2.2"/>
-        <line x1="19.5" y1="3" x2="19.5" y2="25" stroke="#b82038" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="21.5" cy="11.5" r="2.1" fill="#b82038"/>
+        <circle cx="13" cy="14" r="9.5" fill="none" stroke="#a8d8f0" stroke-width="2.2"/>
+        <line x1="19.5" y1="3" x2="19.5" y2="25" stroke="#ff7a8f" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="21.5" cy="11.5" r="2.2" fill="#ff7a8f"/>
       </svg>
       Valerie Fong
     </a>
@@ -36,7 +36,7 @@
         <li><a href="research.html">Research</a></li>
         <li><a href="cv.html">CV</a></li>
       </ul>
-      <a class="nav-cta" href="files/Valerie_Fong_Resume.pdf">Resume PDF</a>
+      <a class="nav-cta" href="files/Valerie_Fong_Resume.pdf">Resume</a>
     </div>
   </nav>
 </div>
@@ -44,16 +44,16 @@
 <header class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker">Applied Mathematics PhD Candidate · UC Davis</p>
+      <p class="hero-kicker">Applied Mathematics PhD Candidate, UC Davis</p>
       <h1>Valerie Fong</h1>
-      <p class="hero-lead">I’m an applied mathematics PhD candidate at UC Davis (expected December 2027) with a background in statistics and economics. I build and simulate large dynamical models of recurrent neural networks to understand how interacting units jointly produce chaos, stability, and computation in the brain.</p>
+      <p class="hero-lead">I build and simulate large mathematical models of neural circuits to understand how networks of interacting neurons generate complex, chaotic activity—and how wiring and stabilization control it.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="research.html">Explore Research →</a>
-        <a class="btn btn-secondary" href="https://github.com/valeriefong/chaotic-recurrent-networks">Project Code</a>
-        <a class="btn btn-secondary" href="files/Valerie_Fong_Resume.pdf">Resume (PDF)</a>
+        <a class="btn btn-primary" href="research.html">Read my research →</a>
+        <a class="btn-text" href="https://github.com/valeriefong/chaotic-recurrent-networks">Code on GitHub</a>
+        <a class="btn-text" href="files/Valerie_Fong_Resume.pdf">Resume (PDF)</a>
       </div>
 
-      <div class="hero-identity-plain">
+      <div class="hero-identity">
         <div class="hero-avatar">
           <img src="assets/headshot-440.webp" srcset="assets/headshot-440.webp 440w, assets/headshot-800.webp 800w" sizes="80px" width="440" height="550" alt="Portrait of Valerie Fong">
         </div>
@@ -71,14 +71,10 @@
       </div>
     </div>
 
-    <!-- Immediately visible live interactive animation above the fold -->
     <figure class="stage-card" id="hero-edge">
       <div class="stage-head">
-        <div class="stage-head-left">
-          <h2 class="stage-title">Live Simulation: Transition to Chaos</h2>
-          <p class="stage-sub"><i class="m">dx/dt</i> = −<i class="m">x</i> + <i class="m">gW</i> tanh(<i class="m">x</i>), <i class="m">N</i> = 160 units · drag gain <i class="m">g</i> past Re = 1</p>
-        </div>
-        <span class="status-pill is-chaotic" id="hero-status">Chaotic</span>
+        <h2 class="stage-title">How strong connections create chaos</h2>
+        <p class="stage-sub">When connections are weak, activity dies away. Raise connection strength <i class="m">g</i> past the threshold and two almost identical states drift apart.</p>
       </div>
       <div class="stage-body">
         <div class="hero-canvas-grid">
@@ -92,7 +88,7 @@
       </div>
       <div class="stage-controls">
         <div class="slider-group">
-          <label for="hero-g">Gain <i class="m">g</i></label>
+          <label for="hero-g">Strength <i class="m">g</i></label>
           <input id="hero-g" type="range" min="0.50" max="3.50" step="0.05" value="2.40">
           <output id="hero-gout" for="hero-g">2.40</output>
         </div>
@@ -100,7 +96,7 @@
           <button type="button" class="pill-tab" data-hero-g="0.75">Stable</button>
           <button type="button" class="pill-tab" data-hero-g="1.08">Edge</button>
           <button type="button" class="pill-tab is-active" data-hero-g="2.40">Chaotic</button>
-          <button type="button" class="ctrl-btn" id="hero-perturb">Perturb twin</button>
+          <button type="button" class="ctrl-btn" id="hero-perturb">Perturb again</button>
         </div>
       </div>
       <div class="stage-readout" id="hero-readout" aria-live="polite"></div>
@@ -110,90 +106,57 @@
 
 <main>
 
-<section class="section-band reveal" id="now" aria-labelledby="now-h">
+<section class="section-band" id="now" aria-labelledby="now-h">
   <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Current PhD Manuscript</span>
-        <h2 id="now-h">Connectivity and stabilization mechanisms shape high-dimensional chaos</h2>
-      </div>
-      <p>Comparing the classical Random tanh baseline against Dynamically critical (DC) and Activity-dependent leak (ADL) networks across coupling strength, network size, and matched λ<sub>1</sub>.</p>
-    </div>
+    <h2 id="now-h">Current research</h2>
+    <p class="section-lead">Chaos in a network is usually summarized by a single number—how fast nearby states separate. My manuscript compares three ways of wiring and stabilizing recurrent networks to show that networks with the exact same top divergence rate can have dramatically different dimensionality and entropy. <a href="research.html">Explore the interactive walkthrough →</a></p>
 
-    <div class="plain-pillars">
-      <a class="plain-pillar" href="research.html#divergence">
-        <span class="plain-pillar-kicker c-blue">01 · Sensitivity</span>
-        <h3>Exponential divergence &amp; λ<sub>1</sub></h3>
-        <p>Watch two nearly identical trajectories travel together, then pull apart when coupling crosses the stability edge.</p>
-      </a>
-      <a class="plain-pillar" href="research.html#models">
-        <span class="plain-pillar-kicker c-red">02 · Architectures</span>
-        <h3>Random, Dynamically critical &amp; Activity-dependent leak</h3>
-        <p>Compare how structured connectivity (DC) and collective stabilization (ADL) reshape the transition to chaos.</p>
-      </a>
-      <a class="plain-pillar" href="research.html#reading">
-        <span class="plain-pillar-kicker c-purple">03 · Full Spectra</span>
-        <h3>Entropy <i class="m">H</i>, dimension <i class="m">D</i> &amp; extensive chaos</h3>
-        <p>Explore a 1,000-unit Lyapunov spectrum from my dataset and see why λ<sub>1</sub> alone misses attractor dimensionality.</p>
-      </a>
-    </div>
-
-    <figure class="figure-card reveal">
+    <figure class="figure-card">
       <div class="figure-head">
-        <span class="figure-head-title">Manuscript Figure 1 · Chaos regimes &amp; the three recurrent architectures</span>
-        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/chaos-and-architectures.png" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Activity-dependent leak networks.">Expand figure ⤢</button>
+        <span class="figure-head-title">Chaos regimes and the three network architectures</span>
+        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/chaos-and-architectures.png" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Activity-dependent leak networks.">Expand figure</button>
       </div>
       <div class="figure-media" data-lightbox-src="assets/figures/chaos-and-architectures.png" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Activity-dependent leak networks.">
-        <img src="assets/figures/chaos-and-architectures.png" width="1872" height="1144" alt="Left, panel A: activity of five units of one random network at three gains, labelled Stable, Chaotic and Strongly chaotic; the stable traces decay to zero and the others fluctuate irregularly. Right, panel B: one network each of the Random, Dynamically critical and Activity-dependent leak models, showing eight connected units, the eigenvalues of the connectivity matrix, and five irregular activity traces.">
+        <img src="assets/figures/chaos-and-architectures.png" width="1872" height="1144" alt="Panel A: activity of five units of one Random network at stable, chaotic, and strongly chaotic coupling. Panel B: Random, Dynamically critical, and Activity-dependent leak networks showing sample connections, connectivity eigenvalues, and irregular activity traces.">
       </div>
       <figcaption class="figure-caption">
-        <b>(A) Transition in one Random network</b> (<i class="m">N</i> = 1000) at <i class="m">g</i> = 0.9 (stable), 2 (chaotic), and 5 (strongly chaotic): five sample unit activity traces <i class="m">x<sub>i</sub></i>(<i class="m">t</i>).
-        <b>(B) Three architectures in a chaotic regime</b> (<i class="m">N</i> = 1000; <i class="m">g</i> = 2 for Random &amp; Dynamically critical, <i class="m">g</i> = 7 for Activity-dependent leak): eight-unit connectivity schematic, eigenvalues of the connectivity matrix in units of <i class="m">g</i> (the ADL outlier near μ lies off-axis), and single-unit activity traces on a shared vertical scale.
-        <a href="research.html#results">See full results &amp; extensivity →</a>
+        <b>(A)</b> Five sample units in a 1,000-neuron Random network as connection strength increases from stable (<i class="m">g</i> = 0.9) to chaotic (<i class="m">g</i> = 2) and strongly chaotic (<i class="m">g</i> = 5).
+        <b>(B)</b> The three architectures compared in my manuscript—Random, Dynamically critical, and Activity-dependent leak—showing sample connections, connectivity eigenvalues, and resulting activity.
       </figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section-band reveal" aria-labelledby="bg-h">
+<section class="section-band" aria-labelledby="bg-h">
   <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Experience &amp; Engineering</span>
-        <h2 id="bg-h">Research pipeline, industry work &amp; toolkit</h2>
-      </div>
-      <a class="btn btn-secondary" href="cv.html">Full CV →</a>
-    </div>
-
-    <div class="plain-two-col">
-      <div class="plain-col">
-        <h3>PhD Research</h3>
-        <ul class="clean-list">
-          <li>Built a Python/PyTorch simulation pipeline with SLURM job arrays comparing Random, Dynamically critical (DC), and Activity-dependent leak (ADL) networks across coupling strength and size (<i class="m">N</i> = 20 to 2,000; 20 realizations per point).</li>
-          <li>Adapted and extended a QR-reorthonormalization Lyapunov-spectrum solver (fixed-step RK4 with exact discrete RK4 tangent maps and analytic Jacobians), validated against Engelken et al. (2023), paired convergence checks, and the trace sum rule ∑λ<sub><i class="m">i</i></sub> = ⟨Tr <i class="m">J</i>⟩.</li>
-          <li>Showed that each architecture enters chaos differently, exhibits distinct attractor dimension and entropy at matched λ<sub>1</sub>, and displays extensive chaos scaling linearly with <i class="m">N</i>. Code and summary statistics at <a href="https://github.com/valeriefong/chaotic-recurrent-networks">chaotic-recurrent-networks</a>.</li>
-        </ul>
-      </div>
-
-      <div class="plain-col">
-        <h3>Industry &amp; Toolkit</h3>
-        <div class="plain-exp">
-          <div class="plain-exp-item">
-            <div class="exp-mini-top">
-              <strong>Data Science Intern · iRhythm Technologies</strong>
+    <h2 id="bg-h">Experience &amp; background</h2>
+    <div class="two-col">
+      <div class="col-block">
+        <h3>Before graduate school</h3>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-item-head">
+              <strong>Data Science Intern, iRhythm Technologies</strong>
               <span>Summer 2022</span>
             </div>
-            <p>Explored time-series forecasting (ARIMA, CNNs, seasonal-trend &amp; empirical mode decomposition), k-means, and PCA on multi-year daily product-order data.</p>
+            <p>Compared time-series forecasting models (ARIMA, CNNs, seasonal-trend and empirical mode decomposition) on multi-year daily product-order data, and used k-means and PCA to study demand patterns.</p>
           </div>
-          <div class="plain-exp-item">
-            <div class="exp-mini-top">
-              <strong>R&amp;D Intern · Sandia National Laboratories</strong>
+          <div class="exp-item">
+            <div class="exp-item-head">
+              <strong>R&amp;D Intern, Sandia National Laboratories</strong>
               <span>2019 – 2021</span>
             </div>
-            <p>Compiled incident records, built and maintained a weekly leadership metrics dashboard, and earned Lean Six Sigma Green Belt certification.</p>
+            <p>Compiled incident records across formats, built and maintained a weekly metrics dashboard for department leadership, and earned a Lean Six Sigma Green Belt.</p>
           </div>
         </div>
-        <p class="plain-toolkit"><strong>Toolkit:</strong> Python (PyTorch, NumPy, SciPy, Pandas, scikit-learn), SQL, R, Git, HPC/SLURM, time-series forecasting (ARIMA), PCA, global sensitivity analysis, CNNs.</p>
+      </div>
+
+      <div class="col-block">
+        <h3>Tools &amp; methods</h3>
+        <p>My work combines large-scale numerical simulation, statistical analysis, and model validation.</p>
+        <p><strong>Programming &amp; compute:</strong> Python (PyTorch, NumPy, SciPy, Pandas, scikit-learn), SQL, R, Git, HPC/SLURM.</p>
+        <p><strong>Analysis &amp; modeling:</strong> Dynamical systems, regression, time-series forecasting (ARIMA, decomposition), unsupervised learning (k-means, PCA), global sensitivity analysis, CNNs.</p>
+        <p style="margin-top:1.25rem"><a href="cv.html"><strong>View full CV →</strong></a></p>
       </div>
     </div>
   </div>
@@ -205,7 +168,7 @@
   <div class="container">
     <div class="footer-row">
       <div class="footer-meta">
-        <strong>Valerie Fong</strong> · Applied Mathematics PhD Candidate · Davis, California
+        <strong>Valerie Fong</strong> · Davis, California
       </div>
       <div class="footer-links">
         <a href="mailto:valfong@ucdavis.edu">valfong@ucdavis.edu</a>
@@ -216,7 +179,7 @@
     </div>
 
     <details class="partner">
-      <summary>Meet the study partner</summary>
+      <summary>Study partner</summary>
       <div class="partner-box">
         <div class="partner-grid">
           <img src="assets/quinn-look.webp" width="600" height="600" loading="lazy" alt="Quinn, a small black dog, standing on a page of linear algebra notes and looking up at the camera.">
@@ -229,6 +192,6 @@
   </div>
 </footer>
 
-<script src="assets/js/viz.js?v=20261216b"></script>
+<script src="assets/js/viz.js?v=20261216c"></script>
 </body>
 </html>
