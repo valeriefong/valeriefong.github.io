@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=20261216">
+<link rel="stylesheet" href="assets/site.css?v=20261216b">
 </head>
 <body>
 
@@ -44,16 +44,16 @@
 <header class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot"></span>Applied Mathematics PhD Candidate · UC Davis</span>
+      <p class="hero-kicker">Applied Mathematics PhD Candidate · UC Davis</p>
       <h1>Valerie Fong</h1>
       <p class="hero-lead">I’m an applied mathematics PhD candidate at UC Davis (expected December 2027) with a background in statistics and economics. I build and simulate large dynamical models of recurrent neural networks to understand how interacting units jointly produce chaos, stability, and computation in the brain.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="research.html">Explore Interactive Research →</a>
+        <a class="btn btn-primary" href="research.html">Explore Research →</a>
         <a class="btn btn-secondary" href="https://github.com/valeriefong/chaotic-recurrent-networks">Project Code</a>
         <a class="btn btn-secondary" href="files/Valerie_Fong_Resume.pdf">Resume (PDF)</a>
       </div>
 
-      <div class="hero-identity">
+      <div class="hero-identity-plain">
         <div class="hero-avatar">
           <img src="assets/headshot-440.webp" srcset="assets/headshot-440.webp 440w, assets/headshot-800.webp 800w" sizes="80px" width="440" height="550" alt="Portrait of Valerie Fong">
         </div>
@@ -120,30 +120,21 @@
       <p>Comparing the classical Random tanh baseline against Dynamically critical (DC) and Activity-dependent leak (ADL) networks across coupling strength, network size, and matched λ<sub>1</sub>.</p>
     </div>
 
-    <div class="pillars-grid">
-      <a class="pillar-card" href="research.html#divergence">
-        <div>
-          <span class="pillar-num c-blue">01 · Sensitivity</span>
-          <h3>Exponential divergence &amp; λ<sub>1</sub></h3>
-          <p>Watch two nearly identical 100-unit trajectories travel together, then tear apart on a log scale when coupling crosses the stability edge.</p>
-        </div>
-        <span class="pillar-cta">Run live simulation →</span>
+    <div class="plain-pillars">
+      <a class="plain-pillar" href="research.html#divergence">
+        <span class="plain-pillar-kicker c-blue">01 · Sensitivity</span>
+        <h3>Exponential divergence &amp; λ<sub>1</sub></h3>
+        <p>Watch two nearly identical trajectories travel together, then pull apart when coupling crosses the stability edge.</p>
       </a>
-      <a class="pillar-card" href="research.html#models">
-        <div>
-          <span class="pillar-num c-red">02 · Architectures</span>
-          <h3>Random, Dynamically critical &amp; Activity-dependent leak</h3>
-          <p>Isolate connectivity structure (DC: ~30% of complex modes near Re = 0.99) and collective stabilization (ADL: ReLU, global inhibition, multiplicative leak).</p>
-        </div>
-        <span class="pillar-cta">Compare spectra →</span>
+      <a class="plain-pillar" href="research.html#models">
+        <span class="plain-pillar-kicker c-red">02 · Architectures</span>
+        <h3>Random, Dynamically critical &amp; Activity-dependent leak</h3>
+        <p>Compare how structured connectivity (DC) and collective stabilization (ADL) reshape the transition to chaos.</p>
       </a>
-      <a class="pillar-card" href="research.html#reading">
-        <div>
-          <span class="pillar-num c-purple">03 · Full Spectra</span>
-          <h3>Entropy <i class="m">H</i>, dimension <i class="m">D</i> &amp; extensive chaos</h3>
-          <p>Scrub through a real 1,000-unit Lyapunov spectrum from my dataset, watch QR reorthonormalization live, and explore why λ<sub>1</sub> alone cannot capture dimensionality.</p>
-        </div>
-        <span class="pillar-cta">Explore dataset &amp; results →</span>
+      <a class="plain-pillar" href="research.html#reading">
+        <span class="plain-pillar-kicker c-purple">03 · Full Spectra</span>
+        <h3>Entropy <i class="m">H</i>, dimension <i class="m">D</i> &amp; extensive chaos</h3>
+        <p>Explore a 1,000-unit Lyapunov spectrum from my dataset and see why λ<sub>1</sub> alone misses attractor dimensionality.</p>
       </a>
     </div>
 
@@ -174,12 +165,9 @@
       <a class="btn btn-secondary" href="cv.html">Full CV →</a>
     </div>
 
-    <div class="bento-2">
-      <div class="info-card">
-        <div>
-          <span class="eyebrow">End-to-End PhD Research</span>
-          <h3>Large-scale simulation &amp; numerical validation</h3>
-        </div>
+    <div class="plain-two-col">
+      <div class="plain-col">
+        <h3>PhD Research</h3>
         <ul class="clean-list">
           <li>Built a Python/PyTorch simulation pipeline with SLURM job arrays comparing Random, Dynamically critical (DC), and Activity-dependent leak (ADL) networks across coupling strength and size (<i class="m">N</i> = 20 to 2,000; 20 realizations per point).</li>
           <li>Adapted and extended a QR-reorthonormalization Lyapunov-spectrum solver (fixed-step RK4 with exact discrete RK4 tangent maps and analytic Jacobians), validated against Engelken et al. (2023), paired convergence checks, and the trace sum rule ∑λ<sub><i class="m">i</i></sub> = ⟨Tr <i class="m">J</i>⟩.</li>
@@ -187,20 +175,17 @@
         </ul>
       </div>
 
-      <div class="info-card">
-        <div>
-          <span class="eyebrow">Industry &amp; Technical Stack</span>
-          <h3>Applied data science &amp; toolkit</h3>
-        </div>
-        <div class="exp-mini">
-          <div class="exp-mini-item">
+      <div class="plain-col">
+        <h3>Industry &amp; Toolkit</h3>
+        <div class="plain-exp">
+          <div class="plain-exp-item">
             <div class="exp-mini-top">
               <strong>Data Science Intern · iRhythm Technologies</strong>
               <span>Summer 2022</span>
             </div>
             <p>Explored time-series forecasting (ARIMA, CNNs, seasonal-trend &amp; empirical mode decomposition), k-means, and PCA on multi-year daily product-order data.</p>
           </div>
-          <div class="exp-mini-item">
+          <div class="plain-exp-item">
             <div class="exp-mini-top">
               <strong>R&amp;D Intern · Sandia National Laboratories</strong>
               <span>2019 – 2021</span>
@@ -208,19 +193,7 @@
             <p>Compiled incident records, built and maintained a weekly leadership metrics dashboard, and earned Lean Six Sigma Green Belt certification.</p>
           </div>
         </div>
-        <div class="tag-cloud" aria-label="Technical skills">
-          <span class="tag-chip">Python</span>
-          <span class="tag-chip">PyTorch</span>
-          <span class="tag-chip">NumPy / SciPy</span>
-          <span class="tag-chip">Pandas</span>
-          <span class="tag-chip">scikit-learn</span>
-          <span class="tag-chip">HPC / SLURM</span>
-          <span class="tag-chip">SQL &amp; R</span>
-          <span class="tag-chip">Git</span>
-          <span class="tag-chip">Time-Series / ARIMA</span>
-          <span class="tag-chip">Global Sensitivity Analysis</span>
-          <span class="tag-chip">PCA &amp; CNNs</span>
-        </div>
+        <p class="plain-toolkit"><strong>Toolkit:</strong> Python (PyTorch, NumPy, SciPy, Pandas, scikit-learn), SQL, R, Git, HPC/SLURM, time-series forecasting (ARIMA), PCA, global sensitivity analysis, CNNs.</p>
       </div>
     </div>
   </div>
@@ -256,6 +229,6 @@
   </div>
 </footer>
 
-<script src="assets/js/viz.js?v=20261216"></script>
+<script src="assets/js/viz.js?v=20261216b"></script>
 </body>
 </html>
