@@ -26,8 +26,8 @@
   --ordered-soft:rgba(0, 71, 171, 0.09);
   --chaotic:#b82038;
   --chaotic-soft:rgba(184, 32, 56, 0.09);
-  --barcode:#8e3ea8;
-  --barcode-soft:rgba(142, 62, 168, 0.10);
+  --adl:#8e3ea8;
+  --adl-soft:rgba(142, 62, 168, 0.10);
   --c3:#1a7567;
   --c3-soft:rgba(26, 117, 103, 0.10);
   --c4:#b56812;
@@ -330,7 +330,7 @@ button.ctrl-btn[aria-pressed="true"], .controls button[aria-pressed="true"]{
 .status-pill.is-stable{color:var(--ordered);border-color:rgba(0,71,171,.18)}
 .status-pill.is-chaotic{color:var(--chaotic);border-color:rgba(184,32,56,.18)}
 .status-pill.is-marginal{color:var(--c3);border-color:rgba(26,117,103,.2)}
-.status-pill.is-barcode{color:var(--barcode);border-color:rgba(142,62,168,.2)}
+.status-pill.is-adl{color:var(--adl);border-color:rgba(142,62,168,.2)}
 
 .stage-body{padding:.25rem 1.25rem .95rem}
 .panel{
@@ -413,7 +413,7 @@ input[type=range]::-moz-range-thumb{
 }
 .pill-tab.tab-random.is-active{color:var(--ordered)}
 .pill-tab.tab-dc.is-active{color:var(--chaotic)}
-.pill-tab.tab-barcode.is-active{color:var(--barcode)}
+.pill-tab.tab-adl.is-active{color:var(--adl)}
 
 /* Live telemetry readout inside stage card */
 .stage-readout{
@@ -496,7 +496,7 @@ input[type=range]::-moz-range-thumb{
 .pillar-num::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .pillar-num.c-blue{color:var(--ordered)}
 .pillar-num.c-red{color:var(--chaotic)}
-.pillar-num.c-purple{color:var(--barcode)}
+.pillar-num.c-purple{color:var(--adl)}
 .pillar-card h3{font-weight:650;font-size:1.08rem;line-height:1.3;letter-spacing:-.015em;margin:0 0 .45rem}
 .pillar-card p{font-size:.91rem;line-height:1.55;color:var(--muted);margin:0 0 1rem}
 .pillar-cta{
@@ -700,12 +700,12 @@ input[type=range]::-moz-range-thumb{
 .arch-card.is-selected{background:#ffffff;box-shadow:var(--shadow-md)}
 .arch-card.arch-random.is-selected{border-color:rgba(0,71,171,.32)}
 .arch-card.arch-dc.is-selected{border-color:rgba(184,32,56,.32)}
-.arch-card.arch-barcode.is-selected{border-color:rgba(142,62,168,.32)}
+.arch-card.arch-adl.is-selected{border-color:rgba(142,62,168,.32)}
 .arch-card h3{font-family:var(--font-ui);font-size:.92rem;font-weight:650;margin:0 0 .35rem;display:flex;align-items:center;gap:.45rem}
 .arch-card h3::before{content:"";width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .arch-card.arch-random h3::before{background:var(--ordered)}
 .arch-card.arch-dc h3::before{background:var(--chaotic)}
-.arch-card.arch-barcode h3::before{background:var(--barcode)}
+.arch-card.arch-adl h3::before{background:var(--adl)}
 .arch-card p{font-size:.87rem;line-height:1.5;color:var(--muted);margin:0}
 
 /* Real-data spectrum explorer legend pills */

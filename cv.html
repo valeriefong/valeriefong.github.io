@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=20261201e">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 </head>
 <body class="subpage">
 
@@ -86,7 +86,7 @@
       <ul>
         <li>Own a project end to end, from experimental design to analysis: built a Python/PyTorch simulation pipeline with SLURM job arrays covering 1,060 parameter combinations for three recurrent network models (up to <i class="m">N</i> = 2,000), generating about 22,000 runs over nearly 90,000 CPU core-hours (<a href="https://github.com/valeriefong/chaotic-recurrent-networks">GitHub repository</a>).</li>
         <li>Adapted and extended a published Lyapunov-spectrum solver (QR/Benettin method, RK4 integration); validated it against a reference implementation and checked numerical convergence via paired comparisons of step size, reorthonormalization interval, duration, and precision.</li>
-        <li>Analyzing the resulting dataset to compare how two stabilizing mechanisms shape sensitivity to perturbation (full Lyapunov spectra, attractor dimension, entropy) across network size and gain, against a baseline random network; manuscript in preparation.</li>
+        <li>Characterizing how connectivity structure and collective stabilization shape full Lyapunov spectra, entropy rate, and Kaplan–Yorke attractor dimension across Random, Dynamically critical (DC), and Activity-dependent leak (ADL) networks across coupling strength and network size; manuscript in preparation.</li>
         <li>Explored Dynamic Mode Decomposition on high-dimensional neural recordings, working with the neuroscientists who collected the data to understand its context.</li>
       </ul>
     </dd>
@@ -179,6 +179,6 @@
   </div>
 </footer>
 
-<script src="assets/js/viz.js?v=20261201e"></script>
+<script src="assets/js/viz.js?v=20261216"></script>
 </body>
 </html>

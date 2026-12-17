@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://valeriefong.github.io/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230047ab' stroke-width='3'/%3E%3Cpath d='M24 4v24' stroke='%23b82038' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css?v=20261201e">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 </head>
 <body>
 
@@ -114,10 +114,10 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Current PhD Project</span>
-        <h2 id="now-h">Chaos &amp; Lyapunov spectra across three network models</h2>
+        <span class="eyebrow">Current PhD Manuscript</span>
+        <h2 id="now-h">Connectivity and stabilization mechanisms shape high-dimensional chaos</h2>
       </div>
-      <p>How do stabilizing mechanisms reshape sensitivity to perturbation? Explore the live concepts below or inspect the full manuscript overview figure.</p>
+      <p>Comparing the classical Random tanh baseline against Dynamically critical (DC) and Activity-dependent leak (ADL) networks across coupling strength, network size, and matched λ<sub>1</sub>.</p>
     </div>
 
     <div class="pillars-grid">
@@ -132,33 +132,33 @@
       <a class="pillar-card" href="research.html#models">
         <div>
           <span class="pillar-num c-red">02 · Architectures</span>
-          <h3>Random, Dynamically critical &amp; Barcode</h3>
-          <p>Morph eigenvalues from a random circular disk onto the critical line Re = 0.99 or add global inhibition with a dynamic divisive leak.</p>
+          <h3>Random, Dynamically critical &amp; Activity-dependent leak</h3>
+          <p>Isolate connectivity structure (DC: ~30% of complex modes near Re = 0.99) and collective stabilization (ADL: ReLU, global inhibition, multiplicative leak).</p>
         </div>
         <span class="pillar-cta">Compare spectra →</span>
       </a>
       <a class="pillar-card" href="research.html#reading">
         <div>
           <span class="pillar-num c-purple">03 · Full Spectra</span>
-          <h3>Entropy <i class="m">H</i>, dimension <i class="m">D</i> &amp; QR solver</h3>
-          <p>Scrub through a real 1,000-unit Lyapunov spectrum from my dataset and watch the QR/Benettin tangent-space algorithm run step by step.</p>
+          <h3>Entropy <i class="m">H</i>, dimension <i class="m">D</i> &amp; extensive chaos</h3>
+          <p>Scrub through a real 1,000-unit Lyapunov spectrum from my dataset, watch QR reorthonormalization live, and explore why λ<sub>1</sub> alone cannot capture dimensionality.</p>
         </div>
-        <span class="pillar-cta">Explore dataset &amp; QR →</span>
+        <span class="pillar-cta">Explore dataset &amp; results →</span>
       </a>
     </div>
 
     <figure class="figure-card reveal">
       <div class="figure-head">
-        <span class="figure-head-title">Manuscript Overview · Chaos regimes &amp; the three recurrent architectures</span>
-        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/chaos-and-architectures.webp" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Barcode networks.">Expand figure ⤢</button>
+        <span class="figure-head-title">Manuscript Figure 1 · Chaos regimes &amp; the three recurrent architectures</span>
+        <button type="button" class="zoom-btn" data-lightbox-src="assets/figures/chaos-and-architectures.webp" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Activity-dependent leak networks.">Expand figure ⤢</button>
       </div>
-      <div class="figure-media" data-lightbox-src="assets/figures/chaos-and-architectures.webp" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Barcode networks.">
-        <img src="assets/figures/chaos-and-architectures.webp" width="2400" height="1467" alt="Left, panel A: activity of five units of one random network at three gains, labelled Stable, Chaotic and Strongly chaotic; the stable traces decay to zero and the others fluctuate irregularly. Right, panel B: one network each of the Random, Dynamically critical and Barcode models, showing eight connected units, the eigenvalues of the connectivity matrix, and five irregular activity traces.">
+      <div class="figure-media" data-lightbox-src="assets/figures/chaos-and-architectures.webp" data-lightbox-title="Chaos in recurrent networks and the three architectures" data-lightbox-alt="Chaos regimes and connectivity eigenvalues for Random, Dynamically critical, and Activity-dependent leak networks.">
+        <img src="assets/figures/chaos-and-architectures.webp" width="2400" height="1467" alt="Left, panel A: activity of five units of one random network at three gains, labelled Stable, Chaotic and Strongly chaotic; the stable traces decay to zero and the others fluctuate irregularly. Right, panel B: one network each of the Random, Dynamically critical and Activity-dependent leak models, showing eight connected units, the eigenvalues of the connectivity matrix, and five irregular activity traces.">
       </div>
       <figcaption class="figure-caption">
-        <b>(A) Transition in one Random network</b> (<i class="m">N</i> = 1000) at <i class="m">g</i> = 0.9 (stable), 2 (chaotic), and 5 (strongly chaotic): five unit states <i class="m">x<sub>i</sub></i>(<i class="m">t</i>) from the same initial condition.
-        <b>(B) Three architectures in a chaotic regime</b> (<i class="m">N</i> = 1000; <i class="m">g</i> = 2 for Random &amp; Dynamically critical, <i class="m">g</i> = 7 for Barcode): eight-unit connectivity subgraph, eigenvalue spectrum in units of <i class="m">g</i>, and five firing traces.
-        <a href="research.html#results">See full spectra &amp; preliminary comparison →</a>
+        <b>(A) Transition in one Random network</b> (<i class="m">N</i> = 1000) at <i class="m">g</i> = 0.9 (stable), 2 (chaotic), and 5 (strongly chaotic): five sample unit activity traces <i class="m">x<sub>i</sub></i>(<i class="m">t</i>).
+        <b>(B) Three architectures in a chaotic regime</b> (<i class="m">N</i> = 1000; <i class="m">g</i> = 2 for Random &amp; Dynamically critical, <i class="m">g</i> = 7 for Activity-dependent leak): eight-unit connectivity schematic, eigenvalues of the connectivity matrix in units of <i class="m">g</i> (the ADL outlier near μ lies off-axis), and single-unit activity traces on a shared vertical scale.
+        <a href="research.html#results">See full results &amp; extensivity →</a>
       </figcaption>
     </figure>
   </div>
@@ -181,9 +181,9 @@
           <h3>Large-scale simulation &amp; numerical validation</h3>
         </div>
         <ul class="clean-list">
-          <li>Built a Python/PyTorch simulation pipeline with SLURM job arrays covering <strong>1,060 parameter combinations</strong> across three network models (up to <i class="m">N</i> = 2,000), generating ~22,000 runs over ~90,000 CPU core-hours.</li>
-          <li>Adapted and extended a QR/Benettin Lyapunov-spectrum solver (RK4 integration, analytic Jacobians matching autodiff to 10<sup>−15</sup>) and verified convergence across step size, QR interval, duration, and precision.</li>
-          <li>Analyzing full Lyapunov spectra, attractor dimension, and entropy across size and gain against the random baseline; manuscript in preparation. Public code at <a href="https://github.com/valeriefong/chaotic-recurrent-networks">chaotic-recurrent-networks</a>.</li>
+          <li>Built a Python/PyTorch simulation pipeline with SLURM job arrays comparing Random, Dynamically critical (DC), and Activity-dependent leak (ADL) networks across coupling strength and size (<i class="m">N</i> = 20 to 2,000; 20 realizations per point).</li>
+          <li>Adapted and extended a QR-reorthonormalization Lyapunov-spectrum solver (fixed-step RK4 with exact discrete RK4 tangent maps and analytic Jacobians), validated against Engelken et al. (2023), paired convergence checks, and the trace sum rule ∑λ<sub><i class="m">i</i></sub> = ⟨Tr <i class="m">J</i>⟩.</li>
+          <li>Showed that each architecture enters chaos differently, exhibits distinct attractor dimension and entropy at matched λ<sub>1</sub>, and displays extensive chaos scaling linearly with <i class="m">N</i>. Code and summary statistics at <a href="https://github.com/valeriefong/chaotic-recurrent-networks">chaotic-recurrent-networks</a>.</li>
         </ul>
       </div>
 
@@ -256,6 +256,6 @@
   </div>
 </footer>
 
-<script src="assets/js/viz.js?v=20261201e"></script>
+<script src="assets/js/viz.js?v=20261216"></script>
 </body>
 </html>

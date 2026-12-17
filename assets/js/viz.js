@@ -748,10 +748,11 @@ function loop(el, frame){
 // C. RESEARCH CONCEPT 2 (#arch-demo): Three Network Architectures
 //    Smoothly morphs the N=160 eigenvalue spectrum between:
 //      - Random: circular disk of W (EIG_160)
-//      - Dynamically Critical: rightmost ~30% (48 eigenvalues, respecting conjugate
-//        pairs) shifted horizontally to Re = 0.99, keeping exact imaginary parts
-//      - Barcode: mean-shifted connectivity (mu/N) 11^T + W, illustrating bulk disk
-//        + global inhibitory outlier at Re ~ mu
+//      - Dynamically Critical (DC): rightmost ~30% complex-conjugate pairs
+//        (purely real eigenvalues untouched) shifted horizontally to Re = 0.99,
+//        keeping exact imaginary parts (Section 2.1.2 of manuscript)
+//      - Activity-dependent leak (ADL): mean-shifted connectivity (mu/N) 11^T + gW,
+//        illustrating bulk disk + global inhibitory outlier at Re ~ mu
 // ======================================================================
 (function archDemo(){
   const eigC = $('arch-eig'), histC = $('arch-hist'); if (!eigC || !histC) return;
@@ -759,41 +760,43 @@ function loop(el, frame){
   const cards = Array.from(document.querySelectorAll('.arch-card[data-arch-card]'));
   const statusPill = $('arch-status'), readout = $('arch-readout');
 
-  // Build exact target positions for each of the 160 eigenvalues
   // 1. Random = EIG_160
   const ptsRand = EIG_160.map(([re, im]) => [re, im]);
 
-  // 2. Dynamically critical: select top ~30% (48 modes) by Re, keeping conjugate pairs together
-  const idxByRe = EIG_160.map((e, i) => [e[0], i]).sort((a, b) => b[0] - a[0]);
-  const dcThreshold = idxByRe[47][0];
-  const ptsDC = EIG_160.map(([re, im]) => re >= dcThreshold - 1e-6 ? [0.99, im] : [re, im]);
-  const dcCount = ptsDC.filter(p => Math.abs(p[0] - 0.99) < 1e-6).length;
+  // 2. Dynamically critical (exact Section 2.1.2 rule):
+  //    Select complex-conjugate pairs (Im != 0) with largest Re comprising ~30% (48 of 160);
+  //    purely real eigenvalues are not selected; shift selected pairs to Re = 0.99 (eps = 0.01).
+  const complexIdx = [];
+  EIG_160.forEach(([re, im], i) => { if (Math.abs(im) > 1e-6) complexIdx.push([re, i]); });
+  complexIdx.sort((a, b) => b[0] - a[0]);
+  const selected = new Set(complexIdx.slice(0, 48).map(p => p[1]));
+  const ptsDC = EIG_160.map(([re, im], i) => selected.has(i) ? [0.99, im] : [re >= 1 ? 0.9 : re, im]);
+  const dcCount = selected.size;
 
-  // 3. Barcode: bulk circular disk + 1 negative global-inhibition outlier (mu = -2.2 in units of g)
-  // Pick the most negative real eigenvalue (index with min Re and Im=0) to become the inhibitory outlier
+  // 3. Activity-dependent leak (ADL): bulk circular disk + 1 negative global-inhibition outlier (mu = -40, off-axis)
   let outIdx = 0, minRe = Infinity;
   EIG_160.forEach(([re, im], i) => { if (Math.abs(im) < 1e-6 && re < minRe){ minRe = re; outIdx = i; } });
-  const ptsBar = EIG_160.map(([re, im], i) => i === outIdx ? [-2.15, 0] : [re, im]);
+  const ptsADL = EIG_160.map(([re, im], i) => i === outIdx ? [-2.15, 0] : [re, im]);
 
   const MODELS = {
     random: {
       pts: ptsRand, color: () => css('--ordered'), pill: 'is-stable',
       pillText: 'Random · Circular law',
-      desc: '<b>Random baseline:</b> Gaussian weights <i class="m">W<sub>ij</sub></i> ~ 𝒩(0, 1/<i class="m">N</i>) fill a uniform disk of radius <i class="m">g</i>. Only a few leading modes cross Re = 1 first as gain rises.'
+      desc: '<b>Random baseline:</b> Unstructured Gaussian weights <i class="m">W<sub>ij</sub></i> ~ 𝒩(0, 1/<i class="m">N</i>) (<i class="m">W<sub>ii</sub></i> = 0) fill the unit disk. As gain increases, chaos emerges smoothly past <i class="m">g<sub>c</sub></i> = 1.'
     },
     dc: {
       pts: ptsDC, color: () => css('--chaotic'), pill: 'is-chaotic',
-      pillText: `Dynamically critical · ${dcCount}/160 pinned at Re = 0.99`,
-      desc: `<b>Dynamically critical:</b> ${dcCount} of 160 eigenvalues (~30%) are shifted horizontally to Re = 0.99 while keeping their exact imaginary parts—so an extensive fraction of modes cross instability simultaneously.`
+      pillText: `Dynamically critical · ${dcCount}/160 complex modes at Re = 0.99`,
+      desc: `<b>Dynamically critical (DC):</b> Complex-conjugate pairs comprising ~30% of the spectrum (${dcCount} of 160; purely real eigenvalues untouched) are shifted to Re = 1 − ε = 0.99, keeping imaginary parts and eigenvectors—producing an abrupt jump in dimension at onset.`
     },
-    barcode: {
-      pts: ptsBar, color: () => css('--barcode'), pill: 'is-barcode',
-      pillText: 'Barcode · Global inhibition + dynamic leak',
-      desc: '<b>Barcode network:</b> Negative mean connectivity μ/<i class="m">N</i> creates a strong inhibitory outlier (≈ μ) left of the bulk disk; paired with ReLU activation and an activity-dependent divisive leak that stabilizes high firing rates.'
+    adl: {
+      pts: ptsADL, color: () => css('--adl'), pill: 'is-adl',
+      pillText: 'Activity-dependent leak · Global inhibition + dynamic leak',
+      desc: '<b>Activity-dependent leak (ADL):</b> Replaces tanh saturation and a fixed leak with ReLU units, fixed global inhibition (μ = −40, creating an off-axis inhibitory outlier), and a multiplicative leak <i class="m">l</i>(<b>x</b>) proportional to total positive activity (α = 20).'
     }
   };
 
-  let active = 'dc'; // Start on Dynamically critical or morph nicely on click
+  let active = 'dc';
   let cur = ptsRand.map(p => [...p]);
   let from = ptsRand.map(p => [...p]);
   let target = ptsDC.map(p => [...p]);
@@ -840,7 +843,7 @@ function loop(el, frame){
     ctx.beginPath(); ctx.arc(cx, cy, sc, 0, 2 * Math.PI); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Critical line Re = 1
+    // Critical line Re = g
     ctx.strokeStyle = withAlpha(css('--chaotic'), 0.65); ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(X(1), top); ctx.lineTo(X(1), bot); ctx.stroke();
     ctx.fillStyle = css('--chaotic'); ctx.font = FONT_SM;
@@ -850,7 +853,7 @@ function loop(el, frame){
     for (let i = 0; i < cur.length; i++){
       const [re, im] = cur[i];
       const px = X(re), py = Y(im);
-      const isSpecial = (active === 'dc' && Math.abs(re - 0.99) < 0.05) || (active === 'barcode' && re < -1.3);
+      const isSpecial = (active === 'dc' && selected.has(i)) || (active === 'adl' && re < -1.3);
       if (isSpecial){
         ctx.fillStyle = withAlpha(col, 0.24);
         ctx.beginPath(); ctx.arc(px, py, 5.2, 0, 2 * Math.PI); ctx.fill();
@@ -859,8 +862,8 @@ function loop(el, frame){
       ctx.beginPath(); ctx.arc(px, py, isSpecial ? 2.6 : 2.2, 0, 2 * Math.PI); ctx.fill();
     }
 
-    // Barcode outlier callout
-    if (active === 'barcode' && prog > 0.5){
+    // ADL outlier callout
+    if (active === 'adl' && prog > 0.5){
       const [ore, oim] = cur[outIdx];
       const ox = X(ore), oy = Y(oim);
       ctx.fillStyle = col; ctx.font = FONT_SM;
